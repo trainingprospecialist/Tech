@@ -1,129 +1,274 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Brianna A. Brown | Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B1F3A',
+            'navy-light': '#132D52',
+            brandblue: '#1D4ED8',
+            'brandblue-light': '#EFF6FF',
+          }
+        }
+      }
+    }
+  </script>
 </head>
-<body class="bg-white text-black font-sans antialiased selection:bg-black selection:text-white">
-  <div class="max-w-4xl mx-auto px-6 py-16">
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brandblue selection:text-white">
 
-    <!-- Header -->
-    <header class="border-b-2 border-black pb-8 mb-12">
-      <h1 class="text-4xl font-bold tracking-tight">Brianna A. Brown</h1>
-      <p class="mt-2 text-lg text-neutral-800">
-        Training & Development Specialist • SharePoint Systems • Interactive Learning Design
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
+  <!-- Top Navigation -->
+  <nav class="bg-navy text-white border-b border-navy-light sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="#" class="font-bold tracking-tight text-lg text-white">Brianna A. Brown</a>
+      <div class="flex flex-wrap items-center gap-6 text-sm font-medium text-slate-200">
+        <a href="#technology" class="hover:text-white transition-colors">Technology</a>
+        <a href="#leadership" class="hover:text-white transition-colors">Leadership</a>
+        <a href="#communication" class="hover:text-white transition-colors">Communication</a>
+        <a href="#government" class="hover:text-white transition-colors">Operations</a>
         <a
           href="./LearningResume.pdf"
           target="_blank"
           rel="noopener"
-          class="inline-block border-2 border-black bg-black text-white px-5 py-2.5 text-sm font-semibold hover:bg-white hover:text-black transition-colors"
+          class="bg-brandblue hover:bg-blue-600 text-white px-4 py-1.5 rounded-md font-semibold transition-colors"
         >
-          View Resume (PDF)
-        </a>
-        <a
-          href="#projects"
-          class="inline-block border-2 border-black bg-white text-black px-5 py-2.5 text-sm font-semibold hover:bg-black hover:text-white transition-colors"
-        >
-          Interactive Demos
+          Resume (PDF)
         </a>
       </div>
-    </header>
+    </div>
+  </nav>
 
-    <!-- Projects / Demos -->
-    <section id="projects" class="mb-14">
-      <h2 class="text-2xl font-bold tracking-tight mb-6">Interactive Demos & Systems</h2>
+  <!-- Hero Section -->
+  <header class="bg-navy text-white py-16 md:py-20 px-6">
+    <div class="max-w-5xl mx-auto">
+      <p class="text-xs font-semibold uppercase tracking-widest text-blue-300 mb-3">
+        Principal Court Analyst • Training & Development Specialist
+      </p>
+      <h1 class="text-4xl md:text-5xl font-bold tracking-tight max-w-3xl leading-tight">
+        Designing practical systems, interactive learning, and scalable workplace solutions.
+      </h1>
+      <p class="mt-5 text-lg text-slate-200 max-w-2xl leading-relaxed">
+        I bridge Industrial-Organizational Psychology, Microsoft 365 architecture, and live facilitation to build tools and training programs that help public-sector and enterprise teams work smarter.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href="./LearningResume.pdf"
+          target="_blank"
+          rel="noopener"
+          class="inline-block bg-white text-navy hover:bg-blue-50 px-6 py-3 rounded-md text-sm font-semibold transition-colors"
+        >
+          View Full Resume (PDF)
+        </a>
+        <a
+          href="#portfolio"
+          class="inline-block border border-blue-400 text-white hover:bg-navy-light px-6 py-3 rounded-md text-sm font-semibold transition-colors"
+        >
+          Explore Work
+        </a>
+      </div>
+    </div>
+  </header>
 
+  <!-- Main Content -->
+  <main id="portfolio" class="max-w-5xl mx-auto px-6 py-16 space-y-16">
+
+    <!-- Quick Focus Pills / Overview -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white border border-slate-200 border-t-4 border-t-navy rounded-md p-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-brandblue">Systems & Tech</p>
+        <p class="mt-1 text-sm font-semibold text-navy">SharePoint, Power Apps, Excel & HTML</p>
+      </div>
+      <div class="bg-white border border-slate-200 border-t-4 border-t-brandblue rounded-md p-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-brandblue">Leadership</p>
+        <p class="mt-1 text-sm font-semibold text-navy">Supervisory Coaching & Cohort Evaluation</p>
+      </div>
+      <div class="bg-white border border-slate-200 border-t-4 border-t-navy rounded-md p-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-brandblue">Communication</p>
+        <p class="mt-1 text-sm font-semibold text-navy">Live Webinars, SBI & De-Escalation</p>
+      </div>
+      <div class="bg-white border border-slate-200 border-t-4 border-t-brandblue rounded-md p-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-brandblue">Government & Ops</p>
+        <p class="mt-1 text-sm font-semibold text-navy">Public-Sector Workflows & Compliance</p>
+      </div>
+    </section>
+
+    <!-- Category 1: Technology & Systems -->
+    <section id="technology" class="scroll-mt-24">
+      <div class="border-b-2 border-navy pb-2 mb-6 flex items-baseline justify-between gap-4">
+        <h2 class="text-2xl font-bold text-navy">Technology & Systems</h2>
+        <span class="text-xs font-semibold uppercase tracking-wider text-brandblue">Interactive Builds</span>
+      </div>
       <div class="grid gap-6 md:grid-cols-2">
-        <!-- Project Card 1 -->
-        <article class="border-2 border-black p-6 flex flex-col justify-between">
+        <article class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm hover:border-brandblue transition-colors flex flex-col justify-between">
           <div>
-            <p class="text-xs font-bold uppercase tracking-wider mb-2">HTML Simulation</p>
-            <h3 class="text-xl font-bold mb-2">SharePoint Permissions Simulator</h3>
-            <p class="text-sm text-neutral-800 mb-6">
-              Interactive walkthrough covering document library check-in/out, metadata, and permission levels.
+            <span class="inline-block bg-brandblue-light text-brandblue text-xs font-semibold px-2.5 py-1 rounded mb-3">HTML Simulation</span>
+            <h3 class="text-lg font-bold text-navy mb-2">SharePoint Permissions Simulator</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Interactive browser-based walkthrough covering document library check-in/out, metadata structures, and role-based permission levels.
             </p>
           </div>
           <a
             href="./projects/permissions-sim/index.html"
             target="_blank"
             rel="noopener"
-            class="inline-block w-fit border-2 border-black px-4 py-2 text-sm font-semibold hover:bg-black hover:text-white transition-colors"
+            class="inline-flex items-center text-sm font-semibold text-brandblue hover:text-navy transition-colors"
           >
             Launch Demo →
           </a>
         </article>
 
-        <!-- Project Card 2 -->
-        <article class="border-2 border-black p-6 flex flex-col justify-between">
+        <article class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm hover:border-brandblue transition-colors flex flex-col justify-between">
           <div>
-            <p class="text-xs font-bold uppercase tracking-wider mb-2">Workshop Game</p>
-            <h3 class="text-xl font-bold mb-2">Feedback Bingo</h3>
-            <p class="text-sm text-neutral-800 mb-6">
-              Interactive classroom game reinforcing SBI feedback and Radical Candor frameworks in live sessions.
-            </p>
-          </div>
-          <a
-            href="./projects/feedback-bingo/index.html"
-            target="_blank"
-            rel="noopener"
-            class="inline-block w-fit border-2 border-black px-4 py-2 text-sm font-semibold hover:bg-black hover:text-white transition-colors"
-          >
-            Launch Demo →
-          </a>
-        </article>
-
-        <!-- Project Card 3 -->
-        <article class="border-2 border-black p-6 flex flex-col justify-between">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider mb-2">Systems Walkthrough</p>
-            <h3 class="text-xl font-bold mb-2">Facility Ticketing System</h3>
-            <p class="text-sm text-neutral-800 mb-6">
-              Screenshots and overview of a custom SharePoint status workflow and activity-log solution.
+            <span class="inline-block bg-brandblue-light text-brandblue text-xs font-semibold px-2.5 py-1 rounded mb-3">Workflow & Automation</span>
+            <h3 class="text-lg font-bold text-navy mb-2">SharePoint Ticketing & Leave Systems</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Custom facility-wide ticketing architecture with status workflows, activity logs, and automated Outlook calendar synchronization.
             </p>
           </div>
           <a
             href="./projects/ticketing-demo/index.html"
             target="_blank"
             rel="noopener"
-            class="inline-block w-fit border-2 border-black px-4 py-2 text-sm font-semibold hover:bg-black hover:text-white transition-colors"
+            class="inline-flex items-center text-sm font-semibold text-brandblue hover:text-navy transition-colors"
           >
             View Case Study →
-          </a>
-        </article>
-
-        <!-- Project Card 4 -->
-        <article class="border-2 border-black p-6 flex flex-col justify-between">
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider mb-2">PDF Document</p>
-            <h3 class="text-xl font-bold mb-2">Resume & Qualifications</h3>
-            <p class="text-sm text-neutral-800 mb-6">
-              Full resume highlighting Learning & Development, systems administration, and facilitation experience.
-            </p>
-          </div>
-          <a
-            href="./LearningResume.pdf"
-            target="_blank"
-            rel="noopener"
-            class="inline-block w-fit border-2 border-black px-4 py-2 text-sm font-semibold hover:bg-black hover:text-white transition-colors"
-          >
-            Open PDF →
           </a>
         </article>
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="border-t-2 border-black pt-6 text-sm text-neutral-800 flex flex-wrap justify-between gap-2">
-      <span>© 2026 Brianna A. Brown</span>
-      <a href="https://github.com/trainingprospecialist" target="_blank" rel="noopener" class="underline hover:no-underline">
-        GitHub Profile
-      </a>
-    </footer>
+    <!-- Category 2: Leadership & Talent Development -->
+    <section id="leadership" class="scroll-mt-24">
+      <div class="border-b-2 border-navy pb-2 mb-6 flex items-baseline justify-between gap-4">
+        <h2 class="text-2xl font-bold text-navy">Leadership & Talent Development</h2>
+        <span class="text-xs font-semibold uppercase tracking-wider text-brandblue">I/O Psychology</span>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm hover:border-brandblue transition-colors flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-brandblue-light text-brandblue text-xs font-semibold px-2.5 py-1 rounded mb-3">Interactive Game</span>
+            <h3 class="text-lg font-bold text-navy mb-2">Feedback Bingo</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Scenario-driven classroom game designed to reinforce SBI feedback, Radical Candor, and SMART goal-setting during leadership workshops.
+            </p>
+          </div>
+          <a
+            href="./projects/feedback-bingo/index.html"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center text-sm font-semibold text-brandblue hover:text-navy transition-colors"
+          >
+            Launch Demo →
+          </a>
+        </article>
 
-  </div>
+        <article class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm hover:border-brandblue transition-colors flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-brandblue-light text-brandblue text-xs font-semibold px-2.5 py-1 rounded mb-3">Program Evaluation</span>
+            <h3 class="text-lg font-bold text-navy mb-2">Leadership Program Assessment</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Structured rubric design and evaluation process used to assess and rank 140+ leadership program applicants across regional cohorts.
+            </p>
+          </div>
+          <a
+            href="./projects/leadership-eval/index.html"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center text-sm font-semibold text-brandblue hover:text-navy transition-colors"
+          >
+            View Overview →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Category 3: Communication & Facilitation -->
+    <section id="communication" class="scroll-mt-24">
+      <div class="border-b-2 border-navy pb-2 mb-6 flex items-baseline justify-between gap-4">
+        <h2 class="text-2xl font-bold text-navy">Communication & Facilitation</h2>
+        <span class="text-xs font-semibold uppercase tracking-wider text-brandblue">Workshops & Media</span>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm hover:border-brandblue transition-colors flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-brandblue-light text-brandblue text-xs font-semibold px-2.5 py-1 rounded mb-3">Curriculum & Decks</span>
+            <h3 class="text-lg font-bold text-navy mb-2">Service-Focused Communication Labs</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Full-day in-person and virtual training materials built around LEAPS/HEAT de-escalation, emotional intelligence, and business writing.
+            </p>
+          </div>
+          <a
+            href="./projects/communication-labs/index.html"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center text-sm font-semibold text-brandblue hover:text-navy transition-colors"
+          >
+            View Samples →
+          </a>
+        </article>
+
+        <article class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm hover:border-brandblue transition-colors flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-brandblue-light text-brandblue text-xs font-semibold px-2.5 py-1 rounded mb-3">Live Enablement</span>
+            <h3 class="text-lg font-bold text-navy mb-2">Microsoft 365 & Excel Webinars</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              High-attendance webinars (200+ participants) simplifying Excel formulas, SharePoint navigation, and everyday productivity tools.
+            </p>
+          </div>
+          <a
+            href="./projects/m365-webinars/index.html"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center text-sm font-semibold text-brandblue hover:text-navy transition-colors"
+          >
+            View Details →
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Category 4: Government Operations & Administration -->
+    <section id="government" class="scroll-mt-24">
+      <div class="border-b-2 border-navy pb-2 mb-6 flex items-baseline justify-between gap-4">
+        <h2 class="text-2xl font-bold text-navy">Government Operations & Administration</h2>
+        <span class="text-xs font-semibold uppercase tracking-wider text-brandblue">Public Sector</span>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <span class="inline-block bg-brandblue-light text-brandblue text-xs font-semibold px-2.5 py-1 rounded mb-3">Operational Administration</span>
+          <h3 class="text-lg font-bold text-navy mb-2">Onboarding, Training Tracking & Process Modernization</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Built custom SharePoint-connected Power Apps for video training compliance, managed new employee orientations, and modernized internal administrative workflows for public-sector teams.
+          </p>
+        </div>
+        <a
+          href="./LearningResume.pdf"
+          target="_blank"
+          rel="noopener"
+          class="shrink-0 inline-block bg-navy text-white hover:bg-brandblue px-5 py-2.5 rounded-md text-sm font-semibold transition-colors text-center"
+        >
+          Open Resume (PDF)
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy text-slate-300 py-8 px-6 mt-8">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4 text-sm">
+      <span>© 2026 Brianna A. Brown</span>
+      <div class="flex gap-6">
+        <a href="./LearningResume.pdf" target="_blank" rel="noopener" class="hover:text-white transition-colors">Resume</a>
+        <a href="https://github.com/trainingprospecialist" target="_blank" rel="noopener" class="hover:text-white transition-colors">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
