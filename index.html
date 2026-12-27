@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brianna A. Brown | Portfolio</title>
+  <title>Brianna A. Brown | Systems, Learning & Leadership Enablement</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -24,18 +24,15 @@
 </head>
 <body class="bg-paper text-espresso font-sans antialiased selection:bg-espresso selection:text-paper">
 
-  <!-- Compact Header -->
-  <header class="border-b border-umber/25 bg-white">
-    <div class="max-w-4xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-baseline gap-3">
-        <a href="#" class="text-base font-bold tracking-tight text-espresso">Brianna A. Brown</a>
-        <span class="hidden sm:inline text-xs text-umber">Principal Court Analyst • L&D & Systems</span>
-      </div>
-      <nav class="flex flex-wrap items-center gap-4 text-xs font-semibold text-umber">
-        <a href="#work" class="hover:text-espresso">Work</a>
-        <a href="#leadership" class="hover:text-espresso">Leadership</a>
-        <a href="#comms" class="hover:text-espresso">Comms</a>
-        <a href="#gov" class="hover:text-espresso">Gov Ops</a>
+  <!-- Top Navigation (4 items max) -->
+  <header class="border-b border-umber/25 bg-white sticky top-0 z-10">
+    <div class="max-w-4xl mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <a href="#" class="text-base font-bold tracking-tight text-espresso">Brianna A. Brown</a>
+      <nav class="flex flex-wrap items-center gap-5 text-xs font-semibold text-umber">
+        <a href="#systems" class="hover:text-espresso transition-colors">Systems</a>
+        <a href="#learning" class="hover:text-espresso transition-colors">Learning</a>
+        <a href="#leadership" class="hover:text-espresso transition-colors">Leadership</a>
+        <!-- UPDATE: Replace href with your live Resume PDF URL -->
         <a
           href="./LearningResume.pdf"
           target="_blank"
@@ -48,23 +45,24 @@
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-5 py-9 space-y-9">
+  <main class="max-w-4xl mx-auto px-5 py-9 space-y-10">
 
-    <!-- Tight Intro Strip -->
+    <!-- Hero Section -->
     <section class="bg-white border border-umber/20 rounded-md p-6">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
         <div class="max-w-2xl">
-          <p class="text-[11px] font-bold uppercase tracking-widest text-moss mb-1.5">
-            I/O Psychology • SharePoint & M365 • Facilitation
+          <p class="text-[11px] font-bold uppercase tracking-widest text-moss mb-2">
+            I/O PSYCHOLOGY · M365 SYSTEMS ARCHITECTURE · ENABLEMENT
           </p>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-espresso leading-snug">
-            Interactive training tools, internal systems, and leadership programs.
+            Interactive learning systems, workflow automation, and leadership enablement.
           </h1>
           <p class="mt-2.5 text-sm text-umber leading-relaxed">
-            Work samples across Microsoft 365 architecture, live facilitation, and public-sector operations—built for clarity in real rooms and browsers.
+            Building scalable Microsoft 365 tools, data-driven training programs, and practical resources for complex organizations.
           </p>
         </div>
         <div class="flex shrink-0 gap-2.5">
+          <!-- UPDATE: Replace href with your live Resume PDF URL -->
           <a
             href="./LearningResume.pdf"
             target="_blank"
@@ -73,6 +71,7 @@
           >
             Open Resume
           </a>
+          <!-- UPDATE: Replace href with your live GitHub profile URL -->
           <a
             href="https://github.com/trainingprospecialist"
             target="_blank"
@@ -83,74 +82,71 @@
           </a>
         </div>
       </div>
-
-      <!-- Compact Category Index -->
-      <div class="mt-5 pt-4 border-t border-umber/15 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-        <a href="#work" class="flex items-center gap-2 text-espresso hover:underline">
-          <span class="w-2 h-2 rounded-full bg-steel"></span>
-          <span>Technology</span>
-        </a>
-        <a href="#leadership" class="flex items-center gap-2 text-espresso hover:underline">
-          <span class="w-2 h-2 rounded-full bg-ochre"></span>
-          <span>Leadership</span>
-        </a>
-        <a href="#comms" class="flex items-center gap-2 text-espresso hover:underline">
-          <span class="w-2 h-2 rounded-full bg-moss"></span>
-          <span>Communication</span>
-        </a>
-        <a href="#gov" class="flex items-center gap-2 text-espresso hover:underline">
-          <span class="w-2 h-2 rounded-full bg-espresso"></span>
-          <span>Government & Admin</span>
-        </a>
-      </div>
     </section>
 
-    <!-- Technology -->
-    <section id="work" class="space-y-3">
-      <div class="flex items-center justify-between border-b border-steel/40 pb-1.5">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-steel">Technology & Systems</h2>
-        <span class="text-xs text-umber">HTML, SharePoint, Power Apps</span>
+    <!-- Section A — PRIMARY: Systems & Automation -->
+    <section id="systems" class="scroll-mt-20 space-y-3.5">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-steel pb-1.5">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-steel">Systems & Automation</h2>
+        <span class="text-xs text-umber">SharePoint, Power Apps, Outlook Macros, Power BI</span>
       </div>
-      <div class="grid sm:grid-cols-2 gap-3.5">
-        <a
-          href="./projects/permissions-sim/index.html"
-          target="_blank"
-          rel="noopener"
-          class="group block bg-white border border-umber/20 hover:border-steel rounded-md p-4 transition-colors"
-        >
-          <div class="flex items-center justify-between text-[11px] font-semibold text-steel mb-1">
-            <span>HTML Simulation</span>
-            <span class="group-hover:translate-x-0.5 transition-transform">→</span>
-          </div>
-          <h3 class="text-sm font-bold text-espresso">SharePoint Permissions Simulator</h3>
-          <p class="mt-1 text-xs text-umber leading-relaxed">
-            Interactive guide to library check-in/out, metadata, and access levels.
-          </p>
-        </a>
 
+      <div class="grid sm:grid-cols-2 gap-4">
+        <!-- Card 1: Ticketing & Leave Automation -->
         <a
           href="./projects/ticketing-demo/index.html"
           target="_blank"
           rel="noopener"
-          class="group block bg-white border border-umber/20 hover:border-steel rounded-md p-4 transition-colors"
+          class="group flex flex-col justify-between bg-white border border-umber/25 hover:border-steel rounded-md p-5 transition-colors"
         >
-          <div class="flex items-center justify-between text-[11px] font-semibold text-steel mb-1">
-            <span>Workflow Demo</span>
-            <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-semibold text-steel mb-2">
+              <span class="bg-steel/10 text-steel px-2 py-0.5 rounded">Workflow Demo</span>
+              <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+            </div>
+            <h3 class="text-base font-bold text-espresso">Ticketing & Leave Automation</h3>
+            <p class="mt-2 text-xs text-umber leading-relaxed">
+              Facility-wide SharePoint ticketing (~300 users, ~20 tickets/week, status lifecycle, activity log, CSV/PivotTable root-cause analysis) + SharePoint leave request system with automated Outlook macro calendar sync.
+            </p>
           </div>
-          <h3 class="text-sm font-bold text-espresso">Ticketing & Leave Automation</h3>
-          <p class="mt-1 text-xs text-umber leading-relaxed">
-            Status workflows, activity logs, and Outlook calendar sync snapshots.
+          <p class="mt-4 pt-3 border-t border-umber/15 text-[11px] font-bold text-steel">
+            ~300 users · ~20 tickets/wk · Automated calendar sync
+          </p>
+        </a>
+
+        <!-- Card 2: SharePoint Permissions Simulator -->
+        <a
+          href="./projects/permissions-sim/index.html"
+          target="_blank"
+          rel="noopener"
+          class="group flex flex-col justify-between bg-white border border-umber/25 hover:border-steel rounded-md p-5 transition-colors"
+        >
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-semibold text-steel mb-2">
+              <span class="bg-steel/10 text-steel px-2 py-0.5 rounded">HTML Simulation</span>
+              <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+            </div>
+            <h3 class="text-base font-bold text-espresso">SharePoint Permissions Simulator</h3>
+            <p class="mt-2 text-xs text-umber leading-relaxed">
+              Interactive guide to library check-in/out, metadata, and access levels.
+            </p>
+          </div>
+          <p class="mt-4 pt-3 border-t border-umber/15 text-[11px] font-bold text-steel">
+            Browser-based sandbox · Zero-risk learner walkthrough
           </p>
         </a>
       </div>
 
       <!-- SharePoint Screenshots Gallery -->
-      <div class="mt-4 bg-white border border-umber/20 rounded-md p-4">
-        <div class="flex items-center justify-between mb-3">
+      <div class="bg-white border border-umber/20 rounded-md p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h3 class="text-xs font-bold uppercase tracking-wider text-steel">SharePoint Screenshots</h3>
           <span class="text-[11px] text-umber">Click any image to enlarge</span>
         </div>
+        <!-- REMINDER: Swap in sanitized dummy-data screenshots before publishing -->
+        <p class="mb-3 text-[11px] text-umber bg-paper border border-dashed border-umber/30 rounded px-3 py-1.5">
+          <strong>Publishing note:</strong> Confirm <code>AllItems.png</code> and <code>Submit.png</code> contain sanitized dummy data before sharing this link publicly.
+        </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <a
             href="./SharePointImages/AllItems.png"
@@ -182,101 +178,124 @@
       </div>
     </section>
 
-    <!-- Leadership -->
-    <section id="leadership" class="space-y-3">
-      <div class="flex items-center justify-between border-b border-ochre/60 pb-1.5">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-espresso">Leadership & Development</h2>
-        <span class="text-xs text-umber">Cohorts, Coaching, Rubrics</span>
+    <!-- Section B — PRIMARY: Learning & Enablement at Scale -->
+    <section id="learning" class="scroll-mt-20 space-y-3.5">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-moss pb-1.5">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-moss">Learning & Enablement at Scale</h2>
+        <span class="text-xs text-umber">ILT/vILT, M365, Copilot, Accessibility</span>
       </div>
-      <div class="grid sm:grid-cols-2 gap-3.5">
-        <a
-          href="./projects/feedback-bingo/index.html"
-          target="_blank"
-          rel="noopener"
-          class="group block bg-white border border-umber/20 hover:border-ochre rounded-md p-4 transition-colors"
-        >
-          <div class="flex items-center justify-between text-[11px] font-semibold text-umber mb-1">
-            <span class="text-espresso bg-ochre/20 px-1.5 py-0.5 rounded">Interactive Game</span>
-            <span class="group-hover:translate-x-0.5 transition-transform">→</span>
-          </div>
-          <h3 class="text-sm font-bold text-espresso">Feedback Bingo</h3>
-          <p class="mt-1 text-xs text-umber leading-relaxed">
-            Classroom activity for SBI feedback, Radical Candor, and SMART goals.
-          </p>
-        </a>
 
-        <a
-          href="./projects/leadership-eval/index.html"
-          target="_blank"
-          rel="noopener"
-          class="group block bg-white border border-umber/20 hover:border-ochre rounded-md p-4 transition-colors"
-        >
-          <div class="flex items-center justify-between text-[11px] font-semibold text-umber mb-1">
-            <span class="text-espresso bg-ochre/20 px-1.5 py-0.5 rounded">Selection</span>
-            <span class="group-hover:translate-x-0.5 transition-transform">→</span>
-          </div>
-          <h3 class="text-sm font-bold text-espresso">Cohort Applicant Rubric</h3>
-          <p class="mt-1 text-xs text-umber leading-relaxed">
-            Scoring structure used across 140+ regional leadership applicants.
-          </p>
-        </a>
-      </div>
-    </section>
-
-    <!-- Communication -->
-    <section id="comms" class="space-y-3">
-      <div class="flex items-center justify-between border-b border-moss/50 pb-1.5">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-moss">Communication & Facilitation</h2>
-        <span class="text-xs text-umber">Webinars, De-Escalation, Decks</span>
-      </div>
-      <div class="grid sm:grid-cols-2 gap-3.5">
-        <a
-          href="./projects/communication-labs/index.html"
-          target="_blank"
-          rel="noopener"
-          class="group block bg-white border border-umber/20 hover:border-moss rounded-md p-4 transition-colors"
-        >
-          <div class="flex items-center justify-between text-[11px] font-semibold text-moss mb-1">
-            <span>Curriculum</span>
-            <span class="group-hover:translate-x-0.5 transition-transform">→</span>
-          </div>
-          <h3 class="text-sm font-bold text-espresso">Service Communication Labs</h3>
-          <p class="mt-1 text-xs text-umber leading-relaxed">
-            LEAPS/HEAT de-escalation guides, scenarios, and facilitator notes.
-          </p>
-        </a>
-
+      <div class="grid sm:grid-cols-2 gap-4">
+        <!-- Card 1: Excel & M365 Webinars -->
         <a
           href="./projects/m365-webinars/index.html"
           target="_blank"
           rel="noopener"
-          class="group block bg-white border border-umber/20 hover:border-moss rounded-md p-4 transition-colors"
+          class="group flex flex-col justify-between bg-white border border-umber/25 hover:border-moss rounded-md p-5 transition-colors"
         >
-          <div class="flex items-center justify-between text-[11px] font-semibold text-moss mb-1">
-            <span>Live Sessions</span>
-            <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-semibold text-moss mb-2">
+              <span class="bg-moss/10 text-moss px-2 py-0.5 rounded">Live Sessions</span>
+              <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+            </div>
+            <h3 class="text-base font-bold text-espresso">Excel & M365 Webinars</h3>
+            <p class="mt-2 text-xs text-umber leading-relaxed">
+              Practical software walkthroughs averaging ~200 learners/month (including a 200-attendee live Excel Beginner webinar) across a 16,000-employee organization.
+            </p>
           </div>
-          <h3 class="text-sm font-bold text-espresso">Excel & M365 Webinars</h3>
-          <p class="mt-1 text-xs text-umber leading-relaxed">
-            Practical walkthroughs delivered to 200+ live attendees per session.
+          <p class="mt-4 pt-3 border-t border-umber/15 text-[11px] font-bold text-moss">
+            ~200 learners/mo · 16,000-employee reach
+          </p>
+        </a>
+
+        <!-- Card 2: Service Communication Labs -->
+        <a
+          href="./projects/communication-labs/index.html"
+          target="_blank"
+          rel="noopener"
+          class="group flex flex-col justify-between bg-white border border-umber/25 hover:border-moss rounded-md p-5 transition-colors"
+        >
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-semibold text-moss mb-2">
+              <span class="bg-moss/10 text-moss px-2 py-0.5 rounded">Curriculum</span>
+              <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+            </div>
+            <h3 class="text-base font-bold text-espresso">Service Communication Labs</h3>
+            <p class="mt-2 text-xs text-umber leading-relaxed">
+              LEAPS/HEAT de-escalation guides, scenarios, facilitator notes, and role-play exercises.
+            </p>
+          </div>
+          <p class="mt-4 pt-3 border-t border-umber/15 text-[11px] font-bold text-moss">
+            End-to-end ILT/vILT facilitation package
           </p>
         </a>
       </div>
     </section>
 
-    <!-- Government & Administration -->
-    <section id="gov" class="space-y-3">
-      <div class="flex items-center justify-between border-b border-espresso/40 pb-1.5">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-espresso">Government & Administration</h2>
-        <span class="text-xs text-umber">Onboarding, Compliance, Ops</span>
+    <!-- Section C — SECONDARY: Leadership & Selection Craft -->
+    <section id="leadership" class="scroll-mt-20 space-y-3">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-ochre/70 pb-1.5">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-espresso">Leadership & Selection Craft</h2>
+        <span class="text-xs text-umber">Cohorts, Coaching, Rubrics</span>
       </div>
-      <div class="bg-white border border-umber/20 rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h3 class="text-sm font-bold text-espresso">Public-Sector Operations & Training Tracking</h3>
-          <p class="mt-1 text-xs text-umber leading-relaxed max-w-xl">
-            Onboarding coordination, video-completion tracking apps, and documentation standards for court and administrative teams.
+
+      <div class="grid sm:grid-cols-2 gap-3.5">
+        <!-- Card 1: Cohort Applicant Rubric -->
+        <a
+          href="./projects/leadership-eval/index.html"
+          target="_blank"
+          rel="noopener"
+          class="group flex flex-col justify-between bg-white border border-umber/20 hover:border-ochre rounded-md p-4 transition-colors"
+        >
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-semibold text-umber mb-1.5">
+              <span class="text-espresso bg-ochre/20 px-2 py-0.5 rounded">Selection</span>
+              <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+            </div>
+            <h3 class="text-sm font-bold text-espresso">Cohort Applicant Rubric</h3>
+            <p class="mt-1.5 text-xs text-umber leading-relaxed">
+              Structured scoring framework used across 140+ regional leadership applicants.
+            </p>
+          </div>
+          <p class="mt-3 pt-2.5 border-t border-umber/15 text-[11px] font-bold text-espresso">
+            140+ applicants evaluated · Standardized scoring
+          </p>
+        </a>
+
+        <!-- Card 2: Feedback Bingo -->
+        <a
+          href="./projects/feedback-bingo/index.html"
+          target="_blank"
+          rel="noopener"
+          class="group flex flex-col justify-between bg-white border border-umber/20 hover:border-ochre rounded-md p-4 transition-colors"
+        >
+          <div>
+            <div class="flex items-center justify-between text-[11px] font-semibold text-umber mb-1.5">
+              <span class="text-espresso bg-ochre/20 px-2 py-0.5 rounded">Interactive Game</span>
+              <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+            </div>
+            <h3 class="text-sm font-bold text-espresso">Feedback Bingo</h3>
+            <p class="mt-1.5 text-xs text-umber leading-relaxed">
+              Classroom activity for SBI feedback, Radical Candor, and SMART goals.
+            </p>
+          </div>
+          <p class="mt-3 pt-2.5 border-t border-umber/15 text-[11px] font-bold text-espresso">
+            Live workshop reinforcement tool
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section D — DE-EMPHASIZED / COMPACT FOOTER CARD: Operational Foundations -->
+    <section aria-label="Operational Foundations">
+      <div class="bg-white/80 border border-umber/20 rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="max-w-2xl">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-umber mb-1">Operational Foundations</h2>
+          <p class="text-xs text-umber leading-relaxed">
+            Onboarding coordination, SOP standardization, accessibility remediation, video-completion tracking apps, and Power BI reporting dashboards.
           </p>
         </div>
+        <!-- UPDATE: Replace href with your live Resume PDF URL -->
         <a
           href="./LearningResume.pdf"
           target="_blank"
@@ -294,6 +313,7 @@
     <div class="max-w-4xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-umber">
       <span>© 2026 Brianna A. Brown</span>
       <div class="flex gap-4">
+        <!-- UPDATE: Replace hrefs with your live URLs -->
         <a href="./LearningResume.pdf" target="_blank" rel="noopener" class="hover:text-espresso">Resume</a>
         <a href="https://github.com/trainingprospecialist" target="_blank" rel="noopener" class="hover:text-espresso">GitHub</a>
       </div>
