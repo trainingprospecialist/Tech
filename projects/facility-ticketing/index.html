@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facility Ticketing Automation | Brianna A. Brown</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: {
+      espresso: '#3B281E', umber: '#5C4033', paper: '#F7F4EE',
+      ochre: '#C9962B', moss: '#2F5D46', steel: '#2C5372'
+    } } } };
+  </script>
+</head>
+<body class="bg-paper font-sans text-espresso antialiased">
+  <header class="border-b border-umber/20 bg-white">
+    <div class="mx-auto max-w-3xl px-5 py-4">
+      <a href="../../index.html#systems" class="text-xs font-semibold text-steel hover:text-espresso">← Back to portfolio</a>
+    </div>
+  </header>
+  <main class="mx-auto max-w-3xl space-y-6 px-5 py-9">
+    <section>
+      <p class="text-[11px] font-bold uppercase tracking-widest text-steel">Systems · Live internal workflow</p>
+      <h1 class="mt-2 text-3xl font-bold leading-tight">Facility Ticketing Automation</h1>
+      <p class="mt-3 text-sm leading-relaxed text-umber">
+        A SharePoint-based request workflow that replaces scattered email tracking with visible status and durable history.
+      </p>
+      <p class="mt-4 text-xs font-bold text-steel">~300 users · ~20 facility tickets per week</p>
+    </section>
+
+    <section class="rounded-md border border-umber/20 bg-white p-5">
+      <h2 class="text-sm font-bold uppercase tracking-wider">The challenge</h2>
+      <p class="mt-2 text-sm leading-relaxed text-umber">
+        Facility requests were tracked through email, making status difficult to see and creating no reliable history of follow-up.
+      </p>
+    </section>
+
+    <section class="rounded-md border border-umber/20 bg-white p-5">
+      <h2 class="text-sm font-bold uppercase tracking-wider">The workflow</h2>
+      <ul class="mt-3 space-y-2 text-sm leading-relaxed text-umber">
+        <li><strong class="text-espresso">Conditional intake:</strong> SharePoint form fields branch based on issue type so requesters see relevant questions.</li>
+        <li><strong class="text-espresso">Purpose-built views:</strong> JSON column and view formatting support a gallery-style <em>My Facility Requests</em> view and a tabular <em>Facility Work Orders</em> view.</li>
+        <li><strong class="text-espresso">Durable history:</strong> An append-only activity log records timestamped, user-attributed replies without overwriting earlier notes.</li>
+      </ul>
+    </section>
+
+    <section class="rounded-md border border-umber/20 bg-white p-5">
+      <h2 class="text-sm font-bold uppercase tracking-wider">Tools & outcome</h2>
+      <p class="mt-2 text-sm leading-relaxed text-umber">
+        SharePoint Online Lists, conditional form logic, JSON formatting, Excel CSV exports, PivotTables, and Power Query.
+      </p>
+      <p class="mt-3 text-sm leading-relaxed text-umber">
+        The live internal workflow gives requesters and staff clearer status and preserves follow-up history. CSV-based reporting supports root-cause analysis.
+      </p>
+    </section>
+    <section class="rounded-md border border-dashed border-steel/40 bg-white/70 p-5">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-steel">System screenshots</h2>
+      <p class="mt-2 text-sm leading-relaxed text-umber">
+        Gallery space reserved for sanitized SharePoint views, request form screens, and workflow details. Replace with dummy-data screenshots before publishing.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
