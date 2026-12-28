@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Court Records: Master Excel Training</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f3f3; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+.excel-green { background-color: #217346; }
+.excel-bg-gray { background-color: #f3f2f1; }
+/* Grid Styling */
+.grid-cell {
+border: 0.5px solid #d1d1d1;
+padding: 0 8px;
+font-size: 13px;
+min-width: 130px;
+height: 25px;
+background: white;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+cursor: cell;
+position: relative;
+}
+.grid-cell.active {
+outline: 2px solid #217346;
+outline-offset: -2px;
+z-index: 10;
+}
+.grid-cell.active::after {
+content: '';
+position: absolute;
+bottom: -3px;
+right: -3px;
+width: 6px;
+height: 6px;
+background-color: #217346;
+border: 1px solid white;
+z-index: 11;
+}
+.header-cell {
+background-color: #f8f9fa;
+font-weight: 500;
+color: #444;
+border: 0.5px solid #c1c1c1;
+cursor: pointer;
+height: 25px;
+font-size: 12px;
+text-align: center;
+user-select: none;
+}
+.header-cell:hover { background-color: #e2e2e2; }
+.row-index {
+background-color: #f8f9fa;
+width: 35px;
+text-align: center;
+color: #666;
+font-size: 11px;
+border: 0.5px solid #c1c1c1;
+user-select: none;
+}
+/* Tabs */
+.active-tab { border-bottom: 3px solid #217346 !important; color: #217346 !important; font-weight: 600; background: white; }
+.sheet-tab { cursor: pointer; padding: 6px 15px; border-bottom: 3px solid transparent; color: #666; transition: all 0.2s; font-size: 12px; border-right: 1px solid #ddd; }
+/* Task Sidebar */
+.task-card { background: white; border-radius: 4px; padding: 12px; margin-bottom: 10px; border-left: 4px solid #cbd5e1; border-right: 1px solid #e2e8f0; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; transition: all 0.2s; }
+.task-card.active { border-left-color: #217346; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.task-card.completed { border-left-color: #22c55e; background: #f0fdf4; opacity: 0.8; }
+/* Ribbon Styling */
+.ribbon-group { display: flex; flex-direction: column; align-items: center; padding: 4px 8px; border-right: 1px solid #ddd; height: 92px; }
+.ribbon-group-label { font-size: 10px; color: #666; margin-top: auto; padding-top: 4px; }
+.btn-large { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 8px; border-radius: 3px; cursor: pointer; transition: background 0.2s; min-width: 50px; }
+.btn-large:hover { background-color: #e1e1e1; }
+.btn-large i { font-size: 24px; color: #217346; margin-bottom: 2px; }
+.btn-large span { font-size: 11px; line-height: 1; text-align: center; color: #333; }
+.btn-small { display: flex; align-items: center; gap: 6px; padding: 2px 6px; border-radius: 2px; cursor: pointer; font-size: 11px; color: #444; width: 100%; }
+.btn-small:hover { background-color: #e1e1e1; }
+.btn-small i { color: #217346; width: 14px; text-align: center; }
+.data-types-card { border: 1px solid #c8c8c8; border-radius: 4px; background: white; display: flex; align-items: stretch; height: 54px; overflow: hidden; }
+.risk-high { background-color: #fee2e2; }
+.risk-med { background-color: #fef3c7; }
+.risk-low { background-color: #dcfce7; }
+.modal-overlay { background: rgba(0,0,0,0.3); z-index: 100; }
+/* Dropdown Styles */
+.dropdown-item { padding: 6px 12px; display: flex; items-center: center; gap: 8px; cursor: pointer; font-size: 11px; color: #333; }
+.dropdown-item:hover { background-color: #f3f2f1; }
+.dropdown-item i { width: 14px; color: #217346; text-align: center; }
+/* Custom Lists Styles */
+.custom-lists-modal { background: #fff; width: 620px; border-radius: 4px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+.custom-lists-content { padding: 20px; display: grid; grid-template-columns: 220px 1fr 100px; gap: 15px; }
+.custom-lists-box { border: 1px solid #ccc; height: 240px; overflow-y: auto; background: #fff; }
+.custom-lists-item { padding: 4px 8px; cursor: pointer; font-size: 12px; }
+.custom-lists-item.active { background: #3b82f6; color: white; }
+.custom-lists-textarea { border: 1px solid #ccc; width: 100%; height: 240px; resize: none; padding: 8px; font-size: 12px; outline: none; }
+.sort-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.sort-table td { padding: 4px 8px; border-bottom: 1px solid #eee; }
+.sort-table select { width: 100%; border: 1px solid #ccc; padding: 2px 4px; border-radius: 2px; outline: none; }
+.sort-table select:focus { border-color: #217346; }
+.filter-section-title { font-size: 10px; font-weight: bold; color: #999; padding: 4px 8px; text-transform: uppercase; margin-top: 4px; border-top: 1px solid #eee; }
+.sort-modal-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid #ddd; background: #fff; }
+.sort-toolbar { display: flex; align-items: center; gap: 4px; padding: 8px 12px; border-bottom: 1px solid #ddd; background: #fff; }
+.sort-toolbar-btn { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid #ccc; border-radius: 2px; font-size: 12px; color: #333; background: #fff; cursor: pointer; }
+.sort-toolbar-btn:hover { background: #f0f0f0; border-color: #bbb; }
+.sort-toolbar-divider { width: 1px; height: 20px; background: #ddd; margin: 0 4px; }
+.custom-lists-footer { padding: 15px; border-top: 1px solid #ddd; background: #f3f3f3; display: flex; justify-content: flex-end; gap: 10px; }
+.custom-lists-btn { border: 1px solid #ccc; padding: 6px; font-size: 12px; background: #fff; border-radius: 2px; text-align: center; cursor: pointer; }
+.custom-lists-btn:hover { background: #f0f0f0; }
+.advanced-filter-radio-label { font-size: 12px; color: #333; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; cursor: pointer; }
+</style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+<!-- Excel Top Bar -->
+<div class="bg-white border-b border-gray-300 shrink-0">
+<div class="excel-green text-white px-4 py-1 text-[11px] font-medium flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="px-2 py-0.5 hover:bg-green-800 cursor-pointer">File</span>
+<span class="px-2 py-0.5 opacity-80 cursor-pointer">Home</span>
+<span class="px-2 py-0.5 opacity-80 cursor-pointer">Insert</span>
+<span class="border-b-2 border-white px-2 py-0.5">Data</span>
+<span class="px-2 py-0.5 opacity-80 cursor-pointer">Review</span>
+<span class="px-2 py-0.5 opacity-80 cursor-pointer">View</span>
+</div>
+<div class="text-[10px] opacity-70 uppercase tracking-widest font-bold">Advanced Court Data Analytics</div>
+</div>
+<!-- Data Ribbon -->
+<div class="flex items-start bg-[#f3f2f1] border-b border-gray-300 overflow-x-auto select-none">
+<!-- Get & Transform -->
+<div class="ribbon-group">
+<div class="flex gap-1 h-full items-center">
+<div class="btn-large"><i class="fa-solid fa-database"></i><span>Get<br>Data</span></div>
+<div class="flex flex-col gap-0.5">
+<div class="btn-small"><i class="fa-solid fa-file-csv"></i> From Text</div>
+<div class="btn-small"><i class="fa-solid fa-globe"></i> From Web</div>
+</div>
+</div>
+<div class="ribbon-group-label">Get & Transform Data</div>
+</div>
+<!-- Queries -->
+<div class="ribbon-group">
+<div class="flex h-full items-center"><div class="btn-large" onclick="resetWorkbook()"><i class="fa-solid fa-arrows-rotate"></i><span>Refresh<br>All</span></div></div>
+<div class="ribbon-group-label">Queries & Connections</div>
+</div>
+<!-- Data Types -->
+<div class="ribbon-group">
+<div class="flex items-center h-full px-2">
+<div class="data-types-card">
+<div class="flex items-center">
+<div class="btn-large px-3"><i class="fa-solid fa-building-columns"></i><span>Stocks</span></div>
+<div class="btn-large px-3"><i class="fa-solid fa-money-bill-1"></i><span>Currencies</span></div>
+</div>
+<div class="border-l border-gray-300 h-full w-5 flex items-center justify-center hover:bg-gray-100 cursor-pointer"><i class="fa-solid fa-chevron-down text-[9px]"></i></div>
+</div>
+</div>
+<div class="ribbon-group-label">Data Types</div>
+</div>
+<!-- Sort & Filter -->
+<div class="ribbon-group">
+<div class="flex gap-2 h-full items-center">
+<div class="flex flex-col justify-center">
+<div class="btn-small !px-1" onclick="sortBy('AtoZ')"><i class="fa-solid fa-arrow-down-a-z"></i></div>
+<div class="btn-small !px-1" onclick="sortBy('ZtoA')"><i class="fa-solid fa-arrow-up-z-a"></i></div>
+</div>
+<div class="btn-large" onclick="openMultiSort()"><i class="fa-solid fa-arrow-down-short-wide"></i><span>Sort</span></div>
+<div class="btn-large" onclick="toggleFilterUI()"><i class="fa-solid fa-filter"></i><span>Filter</span></div>
+<div class="flex flex-col w-24">
+<div class="btn-small" onclick="clearFilters()"><i class="fa-solid fa-filter-circle-xmark"></i> Clear</div>
+<div class="btn-small" onclick="openAdvancedFilter()"><i class="fa-solid fa-gears"></i> Advanced</div>
+</div>
+</div>
+<div class="ribbon-group-label">Sort & Filter</div>
+</div>
+</div>
+</div>
+<!-- Main Workspace -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar -->
+<div class="w-80 excel-bg-gray border-r border-gray-300 p-4 flex flex-col overflow-y-auto">
+<h2 class="font-bold text-slate-700 mb-4 flex items-center gap-2 text-xs uppercase tracking-wider">
+<i class="fa-solid fa-brain text-green-700"></i> Training Tasks
+</h2>
+<div id="task-list-container"></div>
+<div class="mt-auto p-3 bg-white border border-slate-200 rounded text-[11px] shadow-sm">
+<div class="text-slate-400 font-bold mb-1 uppercase text-[9px]">Excel Master Tip</div>
+<div id="pro-tip" class="text-slate-600 leading-tight">Switch tabs below to practice different types of organization.</div>
+<div class="mt-2 text-green-800 font-mono font-bold" id="selection-info">A1</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col overflow-hidden bg-white">
+<div class="flex items-center bg-white border-b border-gray-300 px-2 py-0.5 text-sm shrink-0">
+<div class="w-10 text-gray-500 font-mono text-[12px] text-center border-r pr-1" id="cell-ref">A1</div>
+<div class="px-2 text-gray-300 italic text-sm font-serif select-none">fx</div>
+<input type="text" id="formula-display" class="flex-1 outline-none px-2 font-mono text-[13px] text-slate-700 bg-transparent" value="">
+</div>
+<div class="flex-1 overflow-auto bg-[#e1e1e1] relative" id="sheet-container">
+<table class="border-collapse bg-white m-0 table-fixed" id="data-table" style="border-spacing: 0;">
+<thead id="table-head" class="sticky top-0 z-20"></thead>
+<tbody id="table-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Footer Tabs -->
+<div class="excel-bg-gray border-t border-gray-300 flex items-center px-2 py-0 shrink-0">
+<div class="flex items-center border-r border-gray-300 pr-2 mr-2">
+<i class="fa-solid fa-caret-left text-gray-400 p-1.5 hover:bg-gray-200 cursor-pointer"></i>
+<i class="fa-solid fa-caret-right text-gray-400 p-1.5 hover:bg-gray-200 cursor-pointer"></i>
+</div>
+<div id="tab-0" class="sheet-tab active-tab" onclick="switchTab(0)">Data_Summary</div>
+<div id="tab-1" class="sheet-tab" onclick="switchTab(1)">Color_Analytics</div>
+<div id="tab-2" class="sheet-tab" onclick="switchTab(2)">Number_Thresholds</div>
+<div class="flex-1"></div>
+<div class="text-[10px] text-gray-500 pr-4 flex items-center gap-4">
+<span id="row-count-display">Rows: 0</span>
+</div>
+</div>
+<!-- Dropdown Modal -->
+<div id="filter-modal" class="hidden absolute bg-white border border-gray-400 shadow-2xl z-50 p-0 w-64 text-[11px]">
+<div class="bg-gray-100 px-3 py-1.5 border-b flex justify-between items-center select-none">
+<span class="font-bold text-gray-600 uppercase" id="filter-title">Filter & Sort</span>
+<i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-red-500" onclick="closeFilterUI()"></i>
+</div>
+<div class="py-1">
+<div class="dropdown-item" onclick="sortBy('AtoZ')"><i class="fa-solid fa-arrow-down-a-z"></i> Sort A to Z</div>
+<div class="dropdown-item" onclick="sortBy('ZtoA')"><i class="fa-solid fa-arrow-up-z-a"></i> Sort Z to A</div>
+</div>
+<div id="color-filter-section" class="hidden">
+<div class="filter-section-title">Filter by Color</div>
+<div class="p-2 grid grid-cols-3 gap-1" id="color-filter-options"></div>
+</div>
+<div id="number-filter-section" class="hidden">
+<div class="filter-section-title">Number Filters</div>
+<div class="flex flex-col">
+<div class="dropdown-item" onclick="promptGreaterThanFilter()">Greater Than...</div>
+<div class="dropdown-item" onclick="applySpecialFilter('Top10')">Top 10%</div>
+</div>
+</div>
+<div class="filter-section-title">Values</div>
+<div class="p-2">
+<div class="max-h-40 overflow-y-auto mb-3 border border-gray-200" id="filter-values-list"></div>
+<div class="flex justify-end gap-1">
+<button onclick="closeFilterUI()" class="px-3 py-1 border bg-white rounded">Cancel</button>
+<button onclick="applyFilter()" class="px-4 py-1 excel-green text-white font-bold rounded">OK</button>
+</div>
+</div>
+</div>
+<!-- Custom AutoFilter Modal (New!) -->
+<div id="custom-autofilter-modal" class="hidden fixed inset-0 modal-overlay flex items-center justify-center" style="z-index: 210;">
+<div class="bg-white w-[380px] shadow-2xl border border-gray-300 rounded-lg overflow-hidden">
+<div class="bg-white px-4 py-3 border-b flex justify-between items-center select-none">
+<span class="text-sm text-gray-700 font-medium">Custom AutoFilter</span>
+<i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-red-500" onclick="closeCustomAutoFilter()"></i>
+</div>
+<div class="p-4 bg-[#f8f9fa]">
+<p class="text-xs text-gray-600 mb-3">Show rows where:</p>
+<div class="mb-4">
+<span id="autofilter-col-name" class="text-xs font-bold text-gray-700 block mb-2">Column</span>
+<div class="flex items-center gap-2">
+<select id="autofilter-operator" class="border p-1 text-xs rounded bg-white flex-1" disabled>
+<option value="GreaterThan">is greater than</option>
+</select>
+<input type="number" id="autofilter-value" class="border p-1 text-xs rounded flex-1 outline-none focus:border-green-600" placeholder="Enter number...">
+</div>
+</div>
+<div class="flex justify-end gap-2 mt-6">
+<button class="px-8 py-1.5 border border-blue-600 text-sm font-medium text-blue-600 bg-white rounded hover:bg-blue-50" onclick="applyCustomAutoFilter()">OK</button>
+<button class="px-8 py-1.5 border border-gray-300 text-sm font-medium text-gray-600 bg-white rounded hover:bg-gray-50" onclick="closeCustomAutoFilter()">Cancel</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Custom Lists Modal -->
+<div id="custom-lists-modal" class="hidden fixed inset-0 modal-overlay flex items-center justify-center" style="z-index: 200;">
+<div class="custom-lists-modal">
+<div class="sort-modal-header">
+<span class="text-sm font-medium text-gray-700">Custom Lists</span>
+<i class="fa-solid fa-xmark text-gray-400 cursor-pointer hover:text-red-500" onclick="closeCustomLists()"></i>
+</div>
+<div class="custom-lists-content">
+<div>
+<label class="text-[11px] text-gray-600 mb-1 block">Custom lists:</label>
+<div id="custom-lists-box" class="custom-lists-box border"></div>
+</div>
+<div>
+<label class="text-[11px] text-gray-600 mb-1 block">List entries:</label>
+<textarea id="custom-list-entries" class="custom-lists-textarea"></textarea>
+</div>
+<div class="flex flex-col gap-2">
+<button class="custom-lists-btn" onclick="addCustomList()">Add</button>
+<button id="delete-list-btn" class="custom-lists-btn" onclick="deleteCustomList()">Delete</button>
+</div>
+</div>
+<div class="custom-lists-footer">
+<button class="px-8 py-1.5 border border-blue-600 text-sm font-medium text-blue-600 bg-white rounded hover:bg-blue-50" onclick="confirmCustomList()">OK</button>
+<button class="px-8 py-1.5 border border-gray-300 text-sm font-medium text-gray-600 bg-white rounded" onclick="closeCustomLists()">Cancel</button>
+</div>
+</div>
+</div>
+<!-- Sort Modal -->
+<div id="sort-modal" class="hidden fixed inset-0 modal-overlay flex items-center justify-center">
+<div class="bg-white w-[650px] shadow-2xl border border-gray-400 rounded-sm overflow-hidden">
+<div class="sort-modal-header"><span class="text-sm text-gray-700">Sort</span><i class="fa-solid fa-xmark cursor-pointer" onclick="closeMultiSort()"></i></div>
+<div class="sort-toolbar">
+<button class="sort-toolbar-btn" onclick="addSortLevel()"><i class="fa-solid fa-plus"></i> Add Level</button>
+<button class="sort-toolbar-btn" onclick="deleteSortLevel()"><i class="fa-solid fa-xmark"></i> Delete Level</button>
+<button class="sort-toolbar-btn" onclick="copySortLevel()"><i class="fa-solid fa-copy"></i> Copy Level</button>
+<div class="sort-toolbar-divider"></div>
+<button class="sort-toolbar-btn">Options...</button>
+<div class="flex-1"></div>
+<label class="text-xs text-gray-600 flex items-center gap-2"><input type="checkbox" checked disabled> My data has headers</label>
+</div>
+<div class="p-4 bg-white">
+<table class="sort-table">
+<thead class="bg-gray-50 border-b">
+<tr><th style="width: 33%;" class="p-2 text-left font-normal text-gray-600">Column</th><th style="width: 33%;" class="p-2 text-left font-normal text-gray-600">Sort On</th><th style="width: 34%;" class="p-2 text-left font-normal text-gray-600">Order</th></tr>
+</thead>
+<tbody id="sort-levels-body"></tbody>
+</table>
+</div>
+<div class="bg-gray-100 px-4 py-3 border-t flex justify-end gap-2">
+<button class="px-8 py-1.5 border border-blue-600 text-sm font-medium text-blue-600 bg-white rounded" onclick="applyMultiSort()">OK</button>
+<button class="px-8 py-1.5 border border-gray-300 text-sm font-medium text-gray-600 bg-white rounded" onclick="closeMultiSort()">Cancel</button>
+</div>
+</div>
+</div>
+<!-- Advanced Filter Modal -->
+<div id="advanced-filter-modal" class="hidden fixed inset-0 modal-overlay flex items-center justify-center">
+<div class="bg-white w-[350px] shadow-2xl border border-gray-300 rounded-lg overflow-hidden">
+<div class="bg-white px-4 py-3 border-b flex justify-between items-center"><span class="text-sm font-medium">Advanced Filter</span><i class="fa-solid fa-xmark cursor-pointer" onclick="closeAdvancedFilter()"></i></div>
+<div class="p-4 bg-[#f8f9fa]">
+<div class="mb-4">
+<p class="text-xs font-semibold mb-2">Action</p>
+<label class="advanced-filter-radio-label"><input type="radio" name="adv-action" checked><span>Filter the list, in-place</span></label>
+<label class="advanced-filter-radio-label"><input type="radio" name="adv-action"><span>Copy to another location</span></label>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 text-xs"><span class="w-24">List range:</span><input type="text" class="border flex-1 px-1" value="$A$1:$F$13"></div>
+<div class="flex items-center gap-2 text-xs"><span class="w-24">Criteria range:</span><input type="text" class="border flex-1 px-1"></div>
+</div>
+<div class="flex justify-end gap-2 mt-6">
+<button class="px-6 py-1 border border-blue-600 text-blue-600 rounded bg-white" onclick="closeAdvancedFilter()">OK</button>
+<button class="px-6 py-1 border rounded bg-white" onclick="closeAdvancedFilter()">Cancel</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+const masterData = [
+{ Case: "2024-CR-001", Judge: "Brown", Type: "Criminal", Priority: 85, Days: 124, Risk: "High" },
+{ Case: "2024-CV-042", Judge: "Davis", Type: "Civil", Priority: 42, Days: 15, Risk: "Low" },
+{ Case: "2023-DR-119", Judge: "Sanchez", Type: "Domestic", Priority: 15, Days: 412, Risk: "Med" },
+{ Case: "2024-CR-005", Judge: "Lee", Type: "Criminal", Priority: 92, Days: 10, Risk: "High" },
+{ Case: "2024-CV-012", Judge: "Smith", Type: "Civil", Priority: 10, Days: 180, Risk: "Low" },
+{ Case: "2024-DR-002", Judge: "Williams", Type: "Domestic", Priority: 65, Days: 34, Risk: "Med" },
+{ Case: "2023-CR-992", Judge: "Roberts", Type: "Criminal", Priority: 77, Days: 220, Risk: "High" },
+{ Case: "2024-CV-088", Judge: "Brown", Type: "Civil", Priority: 33, Days: 11, Risk: "Low" },
+{ Case: "2024-CR-115", Judge: "Davis", Type: "Criminal", Priority: 21, Days: 95, Risk: "Med" },
+{ Case: "2024-DR-055", Judge: "Sanchez", Type: "Domestic", Priority: 5, Days: 25, Risk: "Low" },
+{ Case: "2024-CV-099", Judge: "Lee", Type: "Civil", Priority: 49, Days: 58, Risk: "Med" },
+{ Case: "2024-CR-201", Judge: "Smith", Type: "Criminal", Priority: 98, Days: 9, Risk: "High" }
+];
+let currentSheetData = [...masterData];
+let activeFilters = {};
+let activeTab = 0;
+let selectedCell = { row: 0, col: 0 };
+let sortLevels = [{ col: "Case", sortOn: "Cell Values", order: "A to Z" }];
+let activeSpecialFilter = null;
+let completedTasks = new Set();
+const headers = ["Case", "Judge", "Type", "Priority", "Days", "Risk"];
+const riskColors = { High: "#fee2e2", Med: "#fef3c7", Low: "#dcfce7" };
+let customLists = [
+{ name: "NEW LIST", entries: [] },
+{ name: "Sun, Mon, Tue, Wed, Thu, Fri, Sat", entries: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] },
+{ name: "Jan, Feb, Mar...", entries: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] },
+{ name: "High, Med, Low", entries: ["High", "Med", "Low"] }
+];
+let activeListIndex = 0;
+let activeSortLevelIndexForCustom = -1;
+const sheetTasks = [
+[
+{ id: "T1-1", text: "Click the <b>Judge</b> header dropdown and Sort A to Z.", check: d => d.every((v, i, a) => !i || a[i-1].Judge <= v.Judge) },
+{ id: "T1-2", text: "From the <b>Type</b> dropdown, filter for 'Criminal' cases only.", check: d => d.every(r => r.Type === 'Criminal') && d.length < masterData.length }
+],
+[
+{ id: "T2-1", text: "In the <b>Risk</b> dropdown, use 'Filter by Color' to show only Red (High).", check: d => d.every(r => r.Risk === 'High') },
+{ id: "T2-2", text: "With high risk filtered, Sort <b>Days</b> from Z to A (Largest to Smallest).", check: d => d.every((v, i, a) => !i || a[i-1].Days >= v.Days) }
+],
+[
+{ id: "T3-1", text: "Use <b>Priority</b> dropdown -> Number Filters -> Top 10%.", check: d => d.every(r => r.Priority >= 90) },
+{ id: "T3-2", text: "Filter <b>Days</b> for values <b>Greater Than 100</b> using the Number Filter.", check: d => d.every(r => r.Days > 100) }
+]
+];
+function renderTable() {
+const head = document.getElementById('table-head');
+const body = document.getElementById('table-body');
+head.innerHTML = `<tr><th class="row-index"></th>${headers.map((h, i) => {
+const isFiltered = activeFilters[h]?.length > 0 || (activeSpecialFilter?.col === h);
+return `<th class="header-cell px-2 ${selectedCell.col === i && selectedCell.row === -1 ? 'bg-gray-200' : ''}" onclick="selectCell(-1, ${i}, '${h}', '')">
+<div class="flex items-center justify-between"><span>${h}</span><i class="fa-solid ${isFiltered ? 'fa-filter' : 'fa-caret-down'} text-[10px] ${isFiltered ? 'text-green-700' : 'opacity-30'}"></i></div>
+</th>`}).join('')}</tr>`;
+let displayData = [...currentSheetData];
+Object.keys(activeFilters).forEach(col => { if (activeFilters[col]?.length) displayData = displayData.filter(r => activeFilters[col].includes(String(r[col]))); });
+if (activeSpecialFilter) {
+const { type, col, value } = activeSpecialFilter;
+if (type === 'Top10') displayData = displayData.filter(r => r[col] >= 90);
+else if (type === 'GreaterThan') {
+const threshold = value !== undefined ? value : 100;
+displayData = displayData.filter(r => r[col] > threshold);
+}
+}
+body.innerHTML = displayData.map((row, rIdx) => `<tr><td class="row-index">${rIdx + 1}</td>
+${headers.map((h, cIdx) => {
+const isActive = selectedCell.row === rIdx && selectedCell.col === cIdx;
+let style = h === 'Risk' ? `background-color: ${riskColors[row[h]]}` : '';
+return `<td class="grid-cell ${isActive ? 'active' : ''}" style="${style}" onclick="selectCell(${rIdx}, ${cIdx}, '${h}', '${row[h]}')">${row[h]}${h==='Priority'?'%':''}</td>`
+}).join('')}</tr>`).join('');
+document.getElementById('row-count-display').innerText = "Rows: " + displayData.length;
+renderTasks(displayData);
+}
+function renderTasks(data) {
+const container = document.getElementById('task-list-container');
+if (container) {
+container.innerHTML = sheetTasks[activeTab].map((t, i) => {
+const isDone = t.check(data);
+if (isDone) completedTasks.add(t.id);
+return `<div class="task-card ${completedTasks.has(t.id) ? 'completed' : (isDone ? 'active' : '')}">
+<p class="text-[9px] uppercase font-black text-slate-400 mb-1">Task ${i+1}</p>
+<p class="text-[12px] text-slate-800 leading-tight">${t.text}</p>
+</div>`;
+}).join('');
+}
+}
+function selectCell(r, c, h, v) {
+selectedCell = { row: r, col: c };
+document.getElementById('cell-ref').innerText = String.fromCharCode(65 + c) + (r === -1 ? "1" : (r+1));
+document.getElementById('formula-display').value = v || h;
+document.getElementById('selection-info').innerText = String.fromCharCode(65 + c) + (r === -1 ? "1" : (r+1));
+if (r === -1) toggleFilterUI();
+else { closeFilterUI(); renderTable(); }
+}
+function toggleFilterUI() {
+const modal = document.getElementById('filter-modal');
+const col = headers[selectedCell.col];
+if (!modal.classList.contains('hidden') && modal.dataset.activeCol === col) { closeFilterUI(); return; }
+modal.dataset.activeCol = col;
+document.getElementById('filter-title').innerText = "Filter & Sort: " + col;
+document.getElementById('color-filter-section').classList.toggle('hidden', col !== 'Risk');
+if (col === 'Risk') document.getElementById('color-filter-options').innerHTML = Object.keys(riskColors).map(r => `<div class="border p-1 cursor-pointer" onclick="filterByColor('${r}')"><div class="h-4" style="background-color:${riskColors[r]}"></div></div>`).join('');
+document.getElementById('number-filter-section').classList.toggle('hidden', !['Priority', 'Days'].includes(col));
+const unique = [...new Set(masterData.map(r => String(r[col])))].sort();
+document.getElementById('filter-values-list').innerHTML = unique.map(val => `<label class="flex items-center gap-2 p-1 hover:bg-gray-100 cursor-pointer"><input type="checkbox" value="${val}" ${activeFilters[col]?.includes(val) ? 'checked' : ''} class="filter-check"> ${val}</label>`).join('');
+modal.classList.remove('hidden');
+const rect = document.querySelectorAll('.header-cell')[selectedCell.col].getBoundingClientRect();
+modal.style.top = rect.bottom + 'px'; modal.style.left = rect.left + 'px';
+}
+function closeFilterUI() { document.getElementById('filter-modal').classList.add('hidden'); }
+function applyFilter() { const col = headers[selectedCell.col]; const checks = document.querySelectorAll('.filter-check:checked'); activeFilters[col] = Array.from(checks).map(c => c.value); closeFilterUI(); renderTable(); }
+function filterByColor(r) { activeFilters['Risk'] = [r]; closeFilterUI(); renderTable(); }
+function applySpecialFilter(t) { activeSpecialFilter = { type: t, col: headers[selectedCell.col] }; closeFilterUI(); renderTable(); }
+function clearFilters() { activeFilters = {}; activeSpecialFilter = null; renderTable(); }
+function switchTab(i) { activeTab = i; currentSheetData = [...masterData]; activeFilters = {}; activeSpecialFilter = null; document.querySelectorAll('.sheet-tab').forEach((t, idx) => t.classList.toggle('active-tab', idx === i)); renderTable(); }
+function resetWorkbook() { currentSheetData = [...masterData]; activeFilters = {}; activeSpecialFilter = null; completedTasks.clear(); renderTable(); }
+function sortBy(order) {
+const col = headers[selectedCell.col];
+currentSheetData.sort((a, b) => order === 'AtoZ' ? String(a[col]).localeCompare(String(b[col]), undefined, {numeric: true}) : String(b[col]).localeCompare(String(a[col]), undefined, {numeric: true}));
+closeFilterUI(); renderTable();
+}
+/* --- CUSTOM AUTOFILTER DIALOG LOGIC --- */
+function promptGreaterThanFilter() {
+closeFilterUI();
+const col = headers[selectedCell.col];
+document.getElementById('autofilter-col-name').innerText = col;
+document.getElementById('autofilter-value').value = "";
+document.getElementById('custom-autofilter-modal').classList.remove('hidden');
+document.getElementById('autofilter-value').focus();
+}
+function closeCustomAutoFilter() {
+document.getElementById('custom-autofilter-modal').classList.add('hidden');
+}
+function applyCustomAutoFilter() {
+const col = headers[selectedCell.col];
+const rawVal = document.getElementById('autofilter-value').value;
+const val = parseFloat(rawVal);
+if (isNaN(val)) return;
+activeSpecialFilter = { type: 'GreaterThan', col: col, value: val };
+closeCustomAutoFilter();
+renderTable();
+}
+/* --- MULTI-SORT LOGIC --- */
+function openMultiSort() { document.getElementById('sort-modal').classList.remove('hidden'); renderSortLevels(); }
+function closeMultiSort() { document.getElementById('sort-modal').classList.add('hidden'); }
+function addSortLevel() { sortLevels.push({ col: "Case", sortOn: "Cell Values", order: "A to Z" }); renderSortLevels(); }
+function deleteSortLevel() { if(sortLevels.length) sortLevels.pop(); renderSortLevels(); }
+function copySortLevel() { if(sortLevels.length) sortLevels.push({...sortLevels[sortLevels.length-1]}); renderSortLevels(); }
+function renderSortLevels() { document.getElementById('sort-levels-body').innerHTML = sortLevels.map((level, i) => `<tr><td><select onchange="sortLevels[${i}].col=this.value">${headers.map(h => `<option ${level.col===h?'selected':''}>${h}</option>`).join('')}</select></td><td><select><option>Cell Values</option></select></td><td><select onchange="handleOrderChange(${i}, this.value)"><option value="A to Z" ${level.order==='A to Z'?'selected':''}>A to Z</option><option value="Z to A" ${level.order==='Z to A'?'selected':''}>Z to A</option><option value="Custom List..." ${level.order.includes(',')?'selected':''}>Custom List...</option></select></td></tr>`).join(''); }
+function handleOrderChange(i, v) { if(v==="Custom List...") { activeSortLevelIndexForCustom = i; openCustomLists(); } else sortLevels[i].order = v; }
+function openCustomLists() { document.getElementById('custom-lists-modal').classList.remove('hidden'); renderCustomListsBox(); }
+function closeCustomLists() { document.getElementById('custom-lists-modal').classList.add('hidden'); }
+function renderCustomListsBox() {
+document.getElementById('custom-lists-box').innerHTML = customLists.map((l, i) => `<div class="custom-lists-item ${activeListIndex===i?'active':''}" onclick="activeListIndex=${i};renderCustomListsBox()">${l.name}</div>`).join('');
+document.getElementById('custom-list-entries').value = customLists[activeListIndex].entries.join('\n');
+document.getElementById('delete-list-btn').disabled = activeListIndex < 4;
+}
+function addCustomList() {
+const entries = document.getElementById('custom-list-entries').value.split('\n').filter(e => e.trim());
+if(!entries.length) return;
+if(activeListIndex === 0) { const name = entries.slice(0,3).join(', '); customLists.push({name, entries}); activeListIndex = customLists.length-1; }
+else { customLists[activeListIndex].entries = entries; customLists[activeListIndex].name = entries.slice(0,3).join(', '); }
+renderCustomListsBox();
+}
+function deleteCustomList() { if (activeListIndex < 4) return; customLists.splice(activeListIndex, 1); activeListIndex = 0; renderCustomListsBox(); }
+function confirmCustomList() { if(activeSortLevelIndexForCustom !== -1) { sortLevels[activeSortLevelIndexForCustom].order = customLists[activeListIndex].name; renderSortLevels(); } closeCustomLists(); }
+function applyMultiSort() {
+currentSheetData.sort((a, b) => {
+for (let level of sortLevels) {
+const valA = a[level.col], valB = b[level.col];
+if (valA === valB) continue;
+const list = customLists.find(l => l.name === level.order);
+if (list) {
+const idxA = list.entries.indexOf(String(valA)), idxB = list.entries.indexOf(String(valB));
+if(idxA !== -1 && idxB !== -1) return idxA - idxB;
+}
+return level.order === 'A to Z' ? String(valA).localeCompare(String(valB), undefined, {numeric: true}) : String(valB).localeCompare(String(valA), undefined, {numeric: true});
+}
+return 0;
+});
+closeMultiSort(); renderTable();
+}
+function openAdvancedFilter() { document.getElementById('advanced-filter-modal').classList.remove('hidden'); }
+function closeAdvancedFilter() { document.getElementById('advanced-filter-modal').classList.add('hidden'); }
+window.onload = renderTable;
+</script>
+</body>
+</html>
