@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Tables - Interactive Workbook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; user-select: none; }
+        
+        /* Grid Styles */
+        .excel-grid {
+            display: grid;
+            border-top: 1px solid #bbb;
+            border-left: 1px solid #bbb;
+            background-color: #fff;
+        }
+        .cell {
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 4px 10px;
+            background: white;
+            min-height: 32px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            cursor: cell;
+            white-space: nowrap;
+            overflow: hidden;
+            position: relative;
+        }
+        .cell:hover { background-color: #f0fdf4; }
+        .cell.active-cell { 
+            outline: 2px solid #217346; 
+            outline-offset: -2px; 
+            z-index: 20; 
+            background-color: #fff !important;
+        }
+        .cell.active-cell::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 6px;
+            height: 6px;
+            background-color: #217346;
+            border: 1px solid white;
+            z-index: 30;
+        }
+
+        .header-cell {
+            background: #f8fafc;
+            font-weight: 600;
+            text-align: center;
+            justify-content: center;
+            color: #64748b;
+            border-right: 1px solid #cbd5e1;
+            border-bottom: 1px solid #cbd5e1;
+        }
+        .row-num {
+            background: #f8fafc;
+            font-size: 11px;
+            justify-content: center;
+            color: #94a3b8;
+        }
+
+        /* Table States */
+        .table-header { background-color: #217346 !important; color: white !important; font-weight: bold; }
+        .table-row-banded { background-color: #f1fdf5; }
+        .total-row { background-color: #f0fdf4; font-weight: bold; border-top: 2px solid #217346; }
+
+        /* Ribbon Tabs */
+        .ribbon-tab { padding: 6px 12px; cursor: pointer; font-size: 12px; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; }
+        .ribbon-tab.active { border-bottom: 3px solid #217346; color: #217346; font-weight: 600; }
+        .ribbon-tab:not(.active):hover { background-color: #e2e8f0; }
+        
+        /* Ribbon Groups */
+        .ribbon-group { display: flex; flex-direction: column; border-right: 1px solid #cbd5e1; padding: 0 4px; height: 100%; position: relative; }
+        
+        .ribbon-group-label { 
+            font-size: 7px; 
+            font-weight: 700; 
+            color: #64748b; 
+            text-transform: uppercase; 
+            text-align: center; 
+            margin-top: auto;
+            padding-bottom: 2px;
+            letter-spacing: 0.05em; 
+        }
+        .ribbon-launcher { position: absolute; bottom: 2px; right: 2px; font-size: 6px; color: #94a3b8; }
+
+        .ribbon-btn-sm { display: flex; align-items: center; gap: 4px; padding: 2px 4px; border-radius: 2px; font-size: 10px; transition: background 0.1s; }
+        .ribbon-btn-sm:hover { background-color: #f1f5f9; }
+
+        /* Formula Bar area */
+        .formula-bar-container { background-color: #f3f4f6; padding: 4px 12px; }
+        .formula-input-border { border: 2px solid #1e293b; background-color: white; border-radius: 4px; display: flex; align-items: center; flex-grow: 1; }
+        .fx-box { color: #475569; font-weight: bold; font-style: italic; font-family: serif; padding: 0 12px; display: flex; align-items: center; height: 32px; }
+
+        /* Styles Gallery Mockup */
+        .style-thumb { width: 42px; height: 32px; border: 1px solid #e2e8f0; border-radius: 1px; }
+
+        /* Task Items */
+        .step-item { transition: all 0.3s; border-left: 4px solid transparent; }
+        .step-item.completed { border-left-color: #10b981; background: rgba(16, 185, 129, 0.1); }
+        
+        .task-text.is-done { 
+            text-decoration: line-through !important; 
+            text-decoration-thickness: 1.5px;
+            opacity: 0.5; 
+        }
+        
+        .task-number { font-weight: 800; color: #10b981; min-width: 32px; }
+
+        /* Excel Slicer UI Overrides */
+        #slicer-overlay {
+            background: white;
+            border: 1px solid #919191;
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.15);
+            width: 190px;
+        }
+
+        .slicer-header {
+            background-color: #deeaf6;
+            color: #333;
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #919191;
+        }
+
+        .slicer-btn { 
+            padding: 4px 12px; 
+            margin: 1px 0;
+            cursor: pointer; 
+            background-color: white;
+            color: #333;
+            font-size: 11px;
+            transition: all 0.1s;
+            border: 1px solid transparent;
+        }
+        .slicer-btn:hover { background-color: #b4ddf6; }
+        .slicer-btn.active { 
+            background-color: #2b7dbc !important; 
+            color: white !important; 
+        }
+
+        /* Floating UI */
+        .total-dropdown { position: fixed; background: white; border: 1px solid #999; box-shadow: 2px 2px 10px rgba(0,0,0,0.15); z-index: 3000; width: 130px; font-size: 12px; padding: 4px 0; }
+        .total-dropdown div { padding: 6px 15px; cursor: pointer; }
+        .total-dropdown div:hover { background-color: #217346; color: white; }
+
+        @keyframes confetti { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+        .confetti { position: absolute; width: 8px; height: 8px; pointer-events: none; z-index: 100; animation: confetti 3s ease-out forwards; }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden text-slate-800" onclick="hideTotalDropdown()">
+
+    <!-- App Header -->
+    <div class="bg-[#217346] text-white p-2 flex items-center justify-between shadow-md z-50">
+        <div class="flex items-center gap-3 ml-2">
+            <i class="fas fa-file-excel text-xl"></i>
+            <div class="flex flex-col leading-none">
+                <span class="text-[10px] font-bold uppercase opacity-70 tracking-widest">Excel Training</span>
+                <span class="text-sm font-semibold">Excel_Table_Workbook.xlsx</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-6 mr-4">
+            <div class="flex flex-col items-end">
+                <span class="text-[10px] uppercase font-bold opacity-70" id="progress-label">0% Mastery</span>
+                <div class="w-40 h-1.5 bg-green-900/50 rounded-full mt-1 overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-green-400 transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+            <i class="fas fa-circle-user text-2xl opacity-90"></i>
+        </div>
+    </div>
+
+    <!-- Ribbon Area -->
+    <div class="bg-white border-b border-slate-300 shadow-sm shrink-0">
+        <div class="flex px-2 bg-slate-50 border-b border-slate-200 overflow-x-auto no-scrollbar">
+            <div class="ribbon-tab">File</div>
+            <div class="ribbon-tab active" id="tab-home" onclick="switchRibbon('home')">Home</div>
+            <div class="ribbon-tab" id="tab-insert" onclick="switchRibbon('insert')">Insert</div>
+            <div class="ribbon-tab">Page Layout</div>
+            <div class="ribbon-tab">Formulas</div>
+            <div class="ribbon-tab" onclick="switchRibbon('data')">Data</div>
+            <div class="ribbon-tab">Review</div>
+            <div class="ribbon-tab">View</div>
+            <div class="ribbon-tab">Automate</div>
+            <div class="ribbon-tab">Help</div>
+            <div class="ribbon-tab">Foxit PDF</div>
+            <div class="ribbon-tab hidden text-green-700 font-bold" id="tab-design" onclick="switchRibbon('design')">Table Design</div>
+        </div>
+        
+        <!-- Home Tools -->
+        <div id="ribbon-home" class="h-[92px] p-1.5 flex items-stretch gap-0 overflow-hidden">
+            <!-- Clipboard Group -->
+            <div class="ribbon-group">
+                <div class="flex items-center gap-1 mt-1">
+                    <button class="flex flex-col items-center justify-center px-2 py-1 hover:bg-slate-100 rounded group">
+                        <i class="far fa-clipboard text-2xl text-orange-400"></i>
+                        <span class="text-[10px]">Paste</span>
+                    </button>
+                    <div class="flex flex-col">
+                        <button class="ribbon-btn-sm"><i class="fas fa-scissors text-slate-600 text-[10px]"></i> <span class="text-[9px]">Cut</span></button>
+                        <button class="ribbon-btn-sm"><i class="far fa-copy text-slate-600 text-[10px]"></i> <span class="text-[9px]">Copy</span></button>
+                        <button class="ribbon-btn-sm"><i class="fas fa-paint-roller text-orange-400 text-[10px]"></i> <span class="text-[9px]">Format Painter</span></button>
+                    </div>
+                </div>
+                <div class="ribbon-group-label">Clipboard</div>
+                <i class="fas fa-external-link-alt ribbon-launcher"></i>
+            </div>
+
+            <!-- Font Group -->
+            <div class="ribbon-group">
+                <div class="flex flex-col gap-1 mt-1">
+                    <div class="flex gap-1">
+                        <select class="text-[10px] border border-slate-300 rounded px-1 w-24 outline-none h-5"><option>Aptos Narrow</option></select>
+                        <select class="text-[10px] border border-slate-300 rounded px-1 w-10 outline-none h-5"><option>11</option></select>
+                        <div class="flex gap-0.5 ml-1">
+                            <button class="p-0.5 hover:bg-slate-100 border border-transparent hover:border-slate-300 rounded text-[10px]">A<i class="fas fa-caret-up text-[6px]"></i></button>
+                            <button class="p-0.5 hover:bg-slate-100 border border-transparent hover:border-slate-300 rounded text-[10px]">A<i class="fas fa-caret-down text-[6px]"></i></button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-0.5">
+                        <button class="w-6 h-6 flex items-center justify-center hover:bg-slate-100 font-bold text-xs">B</button>
+                        <button class="w-6 h-6 flex items-center justify-center hover:bg-slate-100 italic text-xs font-serif">I</button>
+                        <button class="w-6 h-6 flex items-center justify-center hover:bg-slate-100 underline text-xs">U</button>
+                        <div class="w-[1px] h-4 bg-slate-300 mx-1"></div>
+                        <button class="w-6 h-6 flex items-center justify-center hover:bg-slate-100"><i class="fas fa-border-all text-[10px] text-slate-600"></i></button>
+                        <button class="w-6 h-6 flex items-center justify-center hover:bg-slate-100"><i class="fas fa-fill-drip text-[10px] text-yellow-400"></i></button>
+                        <button class="w-6 h-6 flex items-center justify-center hover:bg-slate-100 border-b-2 border-red-600">A</button>
+                    </div>
+                </div>
+                <div class="ribbon-group-label">Font</div>
+                <i class="fas fa-external-link-alt ribbon-launcher"></i>
+            </div>
+
+            <!-- Alignment Group -->
+            <div class="ribbon-group">
+                <div class="flex items-center gap-2 mt-1">
+                    <div class="grid grid-cols-3 gap-0.5">
+                        <button class="p-1 hover:bg-slate-100 rounded"><i class="fas fa-align-left text-[10px]"></i></button>
+                        <button class="p-1 hover:bg-slate-100 rounded"><i class="fas fa-align-center text-[10px]"></i></button>
+                        <button class="p-1 hover:bg-slate-100 rounded"><i class="fas fa-align-right text-[10px]"></i></button>
+                        <button class="p-1 hover:bg-slate-100 rounded"><i class="fas fa-bars text-[10px] rotate-90"></i></button>
+                        <button class="p-1 hover:bg-slate-100 rounded"><i class="fas fa-stream text-[10px]"></i></button>
+                        <button class="p-1 hover:bg-slate-100 rounded"><i class="fas fa-outdent text-[10px]"></i></button>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                        <button class="ribbon-btn-sm whitespace-nowrap"><i class="fas fa-text-width text-[10px] text-blue-600"></i> <span class="text-[9px]">Wrap Text</span></button>
+                        <button class="ribbon-btn-sm whitespace-nowrap"><i class="fas fa-compress-alt text-[10px] text-blue-600"></i> <span class="text-[9px]">Merge & Center</span></button>
+                    </div>
+                </div>
+                <div class="ribbon-group-label">Alignment</div>
+                <i class="fas fa-external-link-alt ribbon-launcher"></i>
+            </div>
+
+            <!-- Number Group -->
+            <div class="ribbon-group">
+                <div class="flex flex-col gap-1 mt-1">
+                    <select class="text-[10px] border border-slate-300 rounded px-1 w-28 outline-none h-6 bg-white"><option>General</option></select>
+                    <div class="flex items-center gap-1 justify-center">
+                        <button class="p-1 hover:bg-slate-100 rounded text-[11px] font-bold text-slate-600">$</button>
+                        <button class="p-1 hover:bg-slate-100 rounded text-[11px] font-bold text-slate-600">%</button>
+                        <button class="p-1 hover:bg-slate-100 rounded text-[11px] font-bold text-slate-600">,</button>
+                        <button class="p-1 hover:bg-slate-100 rounded text-[10px] font-bold text-slate-600">.00<i class="fas fa-arrow-left text-[6px]"></i></button>
+                        <button class="p-1 hover:bg-slate-100 rounded text-[10px] font-bold text-slate-600">.00<i class="fas fa-arrow-right text-[6px]"></i></button>
+                    </div>
+                </div>
+                <div class="ribbon-group-label">Number</div>
+                <i class="fas fa-external-link-alt ribbon-launcher"></i>
+            </div>
+
+            <!-- Styles Group -->
+            <div class="ribbon-group">
+                <div class="flex items-center gap-2 mt-1">
+                    <button class="flex flex-col items-center justify-center hover:bg-slate-100 p-1 rounded-sm min-w-[70px]">
+                        <!-- SVG: Conditional Formatting -->
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="4" width="20" height="16" rx="1" stroke="#475569" stroke-width="1.2"/>
+                            <rect x="3" y="5" width="5.5" height="14" fill="#cbd5e1" fill-opacity="0.3"/>
+                            <rect x="9" y="5" width="6" height="4.5" fill="#ef4444"/>
+                            <rect x="9" y="14.5" width="6" height="4.5" fill="#ef4444"/>
+                            <rect x="15.5" y="10" width="5.5" height="4.5" fill="#ef4444"/>
+                            <path d="M2 9.5H22M2 14.5H22M8.5 4V20M15 4V20" stroke="#475569" stroke-width="0.5"/>
+                        </svg>
+                        <span class="text-[8px] leading-tight text-center mt-1">Conditional<br>Formatting</span>
+                    </button>
+                    <button onclick="handleTableConversion()" class="flex flex-col items-center justify-center hover:bg-slate-100 p-1 rounded-sm min-w-[60px]">
+                        <!-- SVG: Format as Table -->
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="4" width="20" height="16" rx="1" stroke="#475569" stroke-width="1.2"/>
+                            <rect x="2.5" y="4.5" width="19" height="4" fill="#3b82f6"/>
+                            <path d="M2 12.5H22M2 16.5H22M8.5 8.5V20M15 8.5V20" stroke="#475569" stroke-width="0.5"/>
+                            <path d="M18 10L21 7M21 7L19.5 5.5M21 7L22 6" stroke="#3b82f6" stroke-width="1.5" stroke-linecap="round"/>
+                            <rect x="15" y="11" width="4" height="2" transform="rotate(-45 15 11)" fill="#3b82f6"/>
+                        </svg>
+                        <span class="text-[8px] leading-tight text-center mt-1 font-semibold">Format as<br>Table</span>
+                    </button>
+                    <div class="flex border border-slate-300 rounded-sm bg-white overflow-hidden h-[50px] shadow-sm ml-1">
+                        <div class="grid grid-cols-2 grid-rows-2 w-36">
+                            <div class="border-r border-b border-slate-50 px-1.5 py-0.5 text-[9px] flex items-center text-slate-700">Normal</div>
+                            <div class="border-b border-slate-50 bg-red-100 text-red-800 px-1.5 py-0.5 text-[9px] flex items-center font-medium">Bad</div>
+                            <div class="border-r border-slate-50 bg-green-100 text-green-800 px-1.5 py-0.5 text-[9px] flex items-center font-medium">Good</div>
+                            <div class="bg-yellow-100 text-yellow-800 px-1.5 py-0.5 text-[9px] flex items-center font-medium">Neutral</div>
+                        </div>
+                        <div class="border-l border-slate-200 flex flex-col items-center justify-center px-1 hover:bg-slate-50 cursor-pointer">
+                            <i class="fas fa-chevron-up text-[6px] text-slate-400"></i>
+                            <i class="fas fa-chevron-down text-[6px] text-slate-400"></i>
+                            <i class="fas fa-caret-down text-[8px] text-slate-400 border-t border-slate-200 pt-0.5 mt-0.5"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="ribbon-group-label">Styles</div>
+            </div>
+
+            <!-- Cells Group -->
+            <div class="ribbon-group !border-r-0">
+                <div class="flex items-center gap-1 mt-1">
+                    <div class="flex flex-col">
+                        <button class="ribbon-btn-sm"><i class="fas fa-plus-square text-blue-600"></i> <span class="text-[9px]">Insert</span></button>
+                        <button class="ribbon-btn-sm"><i class="fas fa-minus-square text-red-600"></i> <span class="text-[9px]">Delete</span></button>
+                        <button class="ribbon-btn-sm"><i class="fas fa-ruler-combined text-blue-400"></i> <span class="text-[9px]">Format</span></button>
+                    </div>
+                </div>
+                <div class="ribbon-group-label">Cells</div>
+            </div>
+        </div>
+
+        <!-- Design Tools -->
+        <div id="ribbon-design" class="hidden h-[92px] p-1.5 flex items-stretch gap-0 bg-green-50/30 overflow-hidden">
+            <!-- Properties Group -->
+            <div class="ribbon-group">
+                <div class="flex flex-col gap-1 mt-1">
+                    <span class="text-[9px] text-slate-600 ml-1">Table Name:</span>
+                    <input type="text" id="table-name-input" value="Table1" onfocus="handleNameFocus()" onchange="handleNameChange(this.value)" class="border border-slate-400/60 p-0.5 px-2 text-[10px] w-32 outline-none rounded-sm bg-white focus:border-green-600">
+                    <button class="ribbon-btn-sm text-slate-700 hover:bg-slate-200/60 transition-colors">
+                        <i class="fas fa-table-cells text-[10px] text-blue-600"></i> <span class="text-[9px]">Resize Table</span>
+                    </button>
+                </div>
+                <div class="ribbon-group-label">Properties</div>
+                <i class="fas fa-external-link-alt ribbon-launcher"></i>
+            </div>
+
+            <!-- Tools Group -->
+            <div class="ribbon-group">
+                <div class="flex items-center gap-4 mt-1">
+                    <div class="flex flex-col gap-0.5 border-r border-green-100 pr-3">
+                        <button class="ribbon-btn-sm whitespace-nowrap"><i class="fas fa-table-list text-blue-700 text-[10px]"></i> <span class="text-[9px]">Summarize with PivotTable</span></button>
+                        <button onclick="handleRemoveDuplicates()" class="ribbon-btn-sm whitespace-nowrap"><i class="fas fa-clone text-orange-600 text-[10px]"></i> <span class="text-[9px]">Remove Duplicates</span></button>
+                        <button onclick="handleConvertToRange()" class="ribbon-btn-sm whitespace-nowrap"><i class="fas fa-table text-blue-500 text-[10px]"></i> <span class="text-[9px]">Convert to Range</span></button>
+                    </div>
+                    <button onclick="handleInsertSlicer()" class="flex flex-col items-center justify-center hover:bg-slate-200/60 p-1.5 px-3 rounded-sm group min-w-[60px]">
+                        <i class="fas fa-filter text-blue-600 text-2xl group-hover:scale-105 transition-transform mb-1"></i>
+                        <span class="text-[10px] leading-tight text-center">Insert<br>Slicer</span>
+                    </button>
+                </div>
+                <div class="ribbon-group-label">Tools</div>
+            </div>
+
+            <div class="ribbon-group">
+                <div class="flex items-center gap-2 mt-1">
+                    <div class="flex flex-col items-center">
+                        <button class="ribbon-btn-sm flex-col py-1 px-2"><i class="fas fa-share-square text-blue-500 text-sm"></i> <span class="text-[9px]">Export <i class="fas fa-caret-down text-[6px]"></i></span></button>
+                    </div>
+                    <div class="flex flex-col items-center border-r border-green-100 pr-2">
+                        <button class="ribbon-btn-sm flex-col py-1 px-2"><i class="fas fa-sync text-green-600 text-sm"></i> <span class="text-[9px]">Refresh <i class="fas fa-caret-down text-[6px]"></i></span></button>
+                    </div>
+                    <div class="flex flex-col gap-0.5">
+                        <button class="ribbon-btn-sm"><i class="fas fa-list-alt text-slate-500 text-[10px]"></i> <span class="text-[9px]">Properties</span></button>
+                        <button class="ribbon-btn-sm"><i class="fas fa-globe text-blue-500 text-[10px]"></i> <span class="text-[9px]">Open in Browser</span></button>
+                        <button class="ribbon-btn-sm"><i class="fas fa-unlink text-red-500 text-[10px]"></i> <span class="text-[9px]">Unlink</span></button>
+                    </div>
+                </div>
+                <div class="ribbon-group-label">External Table Data</div>
+            </div>
+
+            <div class="ribbon-group">
+                <div class="flex flex-col justify-center mt-1">
+                    <div class="grid grid-cols-3 gap-x-4 gap-y-0.5">
+                        <label class="flex items-center gap-1.5 text-[9px] whitespace-nowrap"><input type="checkbox" checked onchange="refreshGrid()"> Header Row</label>
+                        <label class="flex items-center gap-1.5 text-[9px] whitespace-nowrap"><input type="checkbox"> First Column</label>
+                        <label class="flex items-center gap-1.5 text-[9px] whitespace-nowrap"><input type="checkbox" id="filter-check" checked onchange="refreshGrid()"> Filter Button</label>
+                        <label class="flex items-center gap-1.5 text-[9px] whitespace-nowrap"><input type="checkbox" id="total-row-check" onchange="handleTotalRow(this.checked)"> Total Row</label>
+                        <label class="flex items-center gap-1.5 text-[9px] whitespace-nowrap"><input type="checkbox"> Last Column</label>
+                        <div></div>
+                        <label class="flex items-center gap-1.5 text-[9px] whitespace-nowrap"><input type="checkbox" id="banded-check" checked onchange="refreshGrid()"> Banded Rows</label>
+                        <label class="flex items-center gap-1.5 text-[9px] whitespace-nowrap"><input type="checkbox"> Banded Columns</label>
+                        <div></div>
+                    </div>
+                </div>
+                <div class="ribbon-group-label">Table Style Options</div>
+            </div>
+
+            <div class="ribbon-group !border-r-0">
+                <div class="flex items-center gap-2 mt-1">
+                    <div class="flex border border-slate-300 rounded-sm bg-white overflow-hidden p-1 shadow-sm gap-1">
+                        <div class="style-thumb bg-purple-50 border-purple-200"></div>
+                        <div class="style-thumb bg-green-50 border-green-200"></div>
+                        <div class="style-thumb bg-slate-800 border-slate-900"></div>
+                        <div class="style-thumb bg-blue-100 border-blue-400"></div>
+                    </div>
+                    <div class="flex flex-col items-center justify-center gap-0.5 border border-slate-300 px-1 bg-white rounded-sm">
+                        <i class="fas fa-chevron-up text-[7px] text-slate-400"></i>
+                        <i class="fas fa-chevron-down text-[7px] text-slate-400"></i>
+                        <i class="fas fa-caret-down text-[9px] text-slate-500 border-t border-slate-200 pt-0.5"></i>
+                    </div>
+                </div>
+                <div class="ribbon-group-label">Table Styles</div>
+                <i class="fas fa-chevron-down absolute bottom-2 -right-4 text-[10px] text-slate-600"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="flex-grow flex overflow-hidden">
+        
+        <!-- Sidebar -->
+        <div class="w-80 bg-slate-900 text-white flex flex-col shrink-0 border-r border-slate-700">
+            <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+                <h2 class="font-bold text-slate-100 flex items-center gap-2">
+                    <i class="fas fa-list-check text-green-400"></i>
+                    Tasks
+                </h2>
+                <span id="lesson-indicator" class="text-[10px] bg-slate-700 px-2 py-0.5 rounded text-slate-300">1 of 6</span>
+            </div>
+            <div class="flex-grow overflow-y-auto p-4 space-y-6" id="instructions-container"></div>
+            <div class="p-4 bg-slate-950 border-t border-slate-800 text-[10px] text-slate-500 italic">
+                Step-by-step interactive mode active.
+            </div>
+        </div>
+
+        <!-- Sheet Simulation -->
+        <div class="flex-grow flex flex-col bg-slate-200 overflow-hidden relative" id="workbook-area">
+            
+            <!-- 'Formula Bar' CONTAINER -->
+            <div class="flex flex-col formula-bar-container z-10">
+                <!-- 'Formula Bar' Label - Centered, Bold, Black -->
+                <div class="w-full flex justify-center mb-1">
+                    <div class="text-[8px] font-bold text-black uppercase tracking-wider">
+                        'Formula Bar'
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-2">
+                    <!-- Address Box -->
+                    <div class="bg-white px-3 py-1 text-xs font-mono min-w-[100px] text-center text-slate-600 rounded-sm shadow-inner border border-slate-300" id="address-box">cell A1</div>
+                    
+                    <!-- Input Area with Dark Border -->
+                    <div class="formula-input-border">
+                        <div class="fx-box text-sm">fx</div>
+                        <input type="text" id="formula-bar" class="w-full text-sm outline-none px-3 h-8 font-mono bg-white transition-colors rounded-r-sm" placeholder="Enter formula..." onkeydown="handleFormulaInput(event, this.value)" oninput="checkAllTasks()" onfocus="handleFormulaBarFocus()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Container -->
+            <div class="flex-grow overflow-auto p-4 bg-slate-200" id="scroll-container">
+                <div id="total-dropdown" class="total-dropdown hidden" onclick="event.stopPropagation()">
+                    <div onclick="setTotalType('Sum')">Sum</div>
+                    <div onclick="setTotalType('Average')">Average</div>
+                    <div onclick="setTotalType('Count')">Count</div>
+                    <div onclick="setTotalType('Max')">Max</div>
+                    <div onclick="setTotalType('Min')">Min</div>
+                </div>
+                <div class="excel-grid shadow-xl inline-grid min-w-full" id="main-grid"></div>
+            </div>
+
+            <!-- Slicer -->
+            <div id="slicer-overlay" class="hidden absolute top-40 right-10 w-52 bg-white shadow-2xl border border-slate-300 rounded-sm overflow-hidden z-40 transform translate-y-4 opacity-0 transition-all duration-300">
+                <div class="slicer-header">
+                    <span class="uppercase tracking-wide">CATEGORY</span>
+                    <div class="flex gap-2 items-center">
+                        <i class="fas fa-list-ul cursor-pointer opacity-60 hover:opacity-100 text-[9px]" title="Multi-select"></i>
+                        <i class="fas fa-filter-circle-xmark cursor-pointer text-red-600 hover:text-red-700 text-[11px]" onclick="applySlicerFilter('All')" title="Clear Filter"></i>
+                    </div>
+                </div>
+                <div class="p-1 flex flex-col" onclick="event.stopPropagation()">
+                    <div class="slicer-btn active" id="slicer-all" onclick="applySlicerFilter('All')">All</div>
+                    <div class="slicer-btn" id="slicer-electronics" onclick="applySlicerFilter('Electronics')">Electronics</div>
+                    <div class="slicer-btn" id="slicer-furniture" onclick="applySlicerFilter('Furniture')">Furniture</div>
+                    <div class="slicer-btn" id="slicer-office" onclick="applySlicerFilter('Office')">Office</div>
+                </div>
+            </div>
+
+            <!-- Toast -->
+            <div id="toast" class="absolute bottom-6 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-6 py-2 rounded-full shadow-2xl text-sm font-medium opacity-0 translate-y-10 transition-all duration-500 z-50 flex items-center gap-2">
+                <i class="fas fa-circle-check text-green-400"></i> <span id="toast-msg">Success</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Tabs -->
+    <div class="bg-[#f0f0f0] border-t border-slate-300 flex text-[11px] items-center shrink-0 shadow-inner h-10">
+        <div class="flex h-full items-center px-4 border-r border-slate-300 text-slate-500"><i class="fas fa-chevron-left mr-3"></i> <i class="fas fa-chevron-right"></i></div>
+        <div class="flex h-full overflow-x-auto" id="lesson-tabs"></div>
+        <div class="px-4 py-2 text-green-700"><i class="fas fa-plus"></i></div>
+    </div>
+
+    <script>
+        let state = {
+            currentIdx: 0,
+            activeCell: { r: -1, c: -1 }, 
+            isTable: false,
+            hasTotal: false,
+            tableName: "Table1",
+            totalVal: "0",
+            filter: "All",
+            activeTab: "home",
+            formulaBarFocused: false,
+            duplicatesRemoved: false,
+            appliedTotalType: ""
+        };
+
+        const baseData = [
+            ["ID", "Date", "Category", "Product", "Qty", "Price", "Region"],
+            ["101", "2024-03-01", "Electronics", "Monitor", "2", "300", "East"],
+            ["102", "2024-03-02", "Furniture", "Desk", "1", "450", "West"],
+            ["103", "2024-03-03", "Electronics", "Mouse", "5", "25", "East"],
+            ["104", "2024-03-04", "Office", "Paper", "10", "15", "North"],
+            ["105", "2024-03-05", "Furniture", "Table", "2", "250", "West"],
+            ["106", "2024-03-06", "Electronics", "Keyboard", "10", "45", "North"],
+            ["107", "2024-03-07", "Office", "Pens", "50", "2", "East"],
+            ["108", "2024-03-08", "Electronics", "Webcam", "3", "80", "South"],
+            ["109", "2024-03-09", "Furniture", "Lamp", "5", "60", "West"]
+        ];
+
+        const lessons = [
+            {
+                id: "conv", nav: "1. Conversion", title: "Format as Table", desc: "Convert a range to a Table object.",
+                steps: [
+                    { text: "Select cell within cell A1:G10.", check: (l) => state.activeCell.r >= 0 && state.activeCell.r < 10 && state.activeCell.c >= 0 && state.activeCell.c < 7 },
+                    { text: "Click 'Format as Table' in the Home tab.", check: () => state.isTable }
+                ],
+                data: JSON.parse(JSON.stringify(baseData))
+            },
+            {
+                id: "name", nav: "2. Naming", title: "Logical Identity", desc: "Rename the table for better formulas.",
+                steps: [
+                    { text: "Select the 'Table Design' tab.", check: (l) => state.activeTab === "design" },
+                    { text: "Click into 'Table Name' box.", check: (l) => l.steps[1].done },
+                    { text: "Rename table to <i>tbl_Sales</i> and press enter.", check: () => state.tableName === "tbl_Sales" }
+                ],
+                isTable: true,
+                data: JSON.parse(JSON.stringify(baseData))
+            },
+            {
+                id: "calc", nav: "3. Formulas", title: "Calculated Columns", desc: "Build formulas by clicking cells.",
+                steps: [
+                    { text: "Select cell H2.", check: () => state.activeCell.r === 1 && state.activeCell.c === 7 },
+                    { text: "Click into the 'Formula Bar'.", check: () => state.formulaBarFocused },
+                    { text: "Type '=' to begin the formula.", check: () => document.getElementById('formula-bar').value.startsWith('=') },
+                    { text: "Select cell E2 (visual <i>=[@Qty]</i>).", check: () => document.getElementById('formula-bar').value.includes('Qty') },
+                    { text: "While still in the 'Formula Bar', type \"*\" (visual <i>=[@Qty]*</i>).", check: () => document.getElementById('formula-bar').value.includes('*') },
+                    { text: "Continue formula and click cell F2 (visual: <i>=[@Qty]*[@Price]</i>).", check: () => document.getElementById('formula-bar').value.includes('Price') },
+                    { text: "Press Enter to fill column.", check: (l) => l.data[1][7] !== "" }
+                ],
+                isTable: true,
+                data: baseData.map(r => [...r, r[0] === "ID" ? "Revenue" : ""])
+            },
+            {
+                id: "tools", nav: "4. Tools", title: "Total Row Logic", desc: "Use the dropdown to change aggregations.",
+                steps: [
+                    { text: "Select the 'Table Design' tab." },
+                    { text: "Select 'Total Row'." },
+                    { text: "Click the cell in the 'Total Row' (cell H11) and change the dropdown to 'Average'." }
+                ],
+                isTable: true,
+                data: baseData.map(r => [...r, r[0] === "ID" ? "Revenue" : (parseInt(r[4])*parseInt(r[5])).toString()])
+            },
+            {
+                id: "slicer", nav: "5. Slicers", title: "Dashboard Slicers", desc: "Filter data visually.",
+                steps: [
+                    { text: "Select the 'Table Design' tab." },
+                    { text: "Click 'Insert Slicer'.", check: () => !document.getElementById('slicer-overlay').classList.contains('hidden') },
+                    { text: "Filter by Electronics.", check: (l) => state.filter === 'Electronics' }
+                ],
+                isTable: true,
+                data: baseData.map(r => [...r, r[0] === "ID" ? "Revenue" : (parseInt(r[4])*parseInt(r[5])).toString()])
+            },
+            {
+                id: "cleanup", nav: "6. Cleanup", title: "Data Cleanup & Range", desc: "Remove duplicates and finalize the sheet.",
+                steps: [
+                    { text: "Select the 'Table Design' tab." },
+                    { text: "Click 'Remove Duplicates'.", check: (l) => state.duplicatesRemoved },
+                    { text: "Click 'Convert to Range'.", check: () => !state.isTable }
+                ],
+                isTable: true,
+                data: [
+                    ["ID", "Date", "Category", "Product", "Qty", "Price", "Region", "Revenue"],
+                    ["101", "2024-03-01", "Electronics", "Monitor", "2", "300", "East", "600"],
+                    ["101", "2024-03-01", "Electronics", "Monitor", "2", "300", "East", "600"], 
+                    ["102", "2024-03-02", "Furniture", "Desk", "1", "450", "West", "450"],
+                    ["103", "2024-03-03", "Electronics", "Mouse", "5", "25", "East", "125"],
+                    ["103", "2024-03-03", "Electronics", "Mouse", "5", "25", "East", "125"], 
+                    ["104", "2024-03-04", "Office", "Paper", "10", "15", "North", "150"],
+                    ["105", "2024-03-05", "Furniture", "Table", "2", "250", "West", "500"],
+                    ["106", "2024-03-06", "Electronics", "Keyboard", "10", "45", "North", "450"],
+                    ["106", "2024-03-06", "Electronics", "Keyboard", "10", "45", "North", "450"], 
+                    ["107", "2024-03-07", "Office", "Pens", "50", "2", "East", "100"]
+                ]
+            }
+        ];
+
+        function init() {
+            const tabs = document.getElementById('lesson-tabs');
+            lessons.forEach((l, i) => {
+                const t = document.createElement('div');
+                t.className = 'px-6 py-2 border-r border-slate-300 cursor-pointer whitespace-nowrap sheet-tab';
+                t.innerText = l.nav;
+                t.onclick = () => loadLesson(i);
+                tabs.appendChild(t);
+            });
+            loadLesson(0);
+        }
+
+        function loadLesson(idx) {
+            state.currentIdx = idx;
+            const l = lessons[idx];
+            state.isTable = l.isTable || false;
+            state.hasTotal = false;
+            state.filter = "All";
+            state.tableName = (l.id === "name") ? "Table1" : "tbl_Sales";
+            state.activeCell = { r: -1, c: -1 }; 
+            state.activeTab = "home";
+            state.formulaBarFocused = false;
+            state.duplicatesRemoved = false;
+            state.appliedTotalType = "";
+            
+            calculateTotalValue('Sum');
+
+            document.getElementById('table-name-input').value = state.tableName;
+            document.getElementById('total-row-check').checked = false;
+            document.getElementById('filter-check').checked = true;
+            document.getElementById('slicer-overlay').classList.add('hidden');
+            
+            document.getElementById('tab-design').classList.toggle('hidden', !state.isTable);
+            switchRibbon('home');
+            refreshGrid();
+            renderSidebar();
+            updateProgress();
+
+            document.getElementById('lesson-indicator').innerText = `${idx+1} of ${lessons.length}`;
+            document.querySelectorAll('.sheet-tab').forEach((t, i) => {
+                t.style.backgroundColor = (i === idx) ? '#fff' : '#f0f0f0';
+                t.style.borderBottom = (i === idx) ? '3px solid #217346' : 'none';
+            });
+        }
+
+        function refreshGrid() {
+            const grid = document.getElementById('main-grid');
+            const l = lessons[state.currentIdx];
+            grid.innerHTML = '';
+
+            const colCount = (state.currentIdx < 2) ? 7 : 8;
+            grid.style.gridTemplateColumns = `45px repeat(${colCount}, minmax(110px, 1fr))`;
+
+            grid.appendChild(createCell('', 'header-cell row-num'));
+            for(let i=0; i<colCount; i++) grid.appendChild(createCell(String.fromCharCode(65+i), 'header-cell'));
+
+            const banded = document.getElementById('banded-check').checked;
+            const showFilters = document.getElementById('filter-check').checked;
+            const displayRows = state.filter === 'All' ? l.data : [l.data[0], ...l.data.slice(1).filter(r => r[2] === state.filter)];
+
+            displayRows.forEach((row, rIdx) => {
+                const originalRIdx = l.data.indexOf(row);
+                grid.appendChild(createCell(originalRIdx + 1, 'header-cell row-num'));
+                for(let cIdx=0; cIdx<colCount; cIdx++) {
+                    const isHeader = originalRIdx === 0 && state.isTable;
+                    let cls = 'cell';
+                    if (isHeader) cls += ' table-header';
+                    else if (state.isTable) {
+                        cls += ' table-styled';
+                        if (banded && originalRIdx % 2 === 0) cls += ' table-row-banded';
+                    }
+                    if (state.activeCell.r === originalRIdx && state.activeCell.c === cIdx) cls += ' active-cell';
+                    
+                    const c = createCell(row[cIdx] || "", cls);
+                    if (isHeader && showFilters) {
+                        c.innerHTML = `<span class="truncate">${row[cIdx] || ""}</span> <i class="fas fa-caret-down ml-auto text-[10px] opacity-70"></i>`;
+                    }
+                    
+                    c.onclick = (e) => { e.stopPropagation(); selectCell(originalRIdx, cIdx); };
+                    grid.appendChild(c);
+                }
+            });
+
+            if (state.isTable && state.hasTotal) {
+                grid.appendChild(createCell(l.data.length + 1, 'header-cell row-num'));
+                const foot = (colCount === 7) 
+                    ? ["Total", "", "", "", "", "", ""] 
+                    : ["Total", "", "", "", "", "", "", state.totalVal];
+                
+                foot.forEach((v, i) => {
+                    const isActive = state.activeCell.r === l.data.length && state.activeCell.c === i;
+                    const cls = `cell total-row ${isActive ? 'active-cell' : ''}`;
+                    const c = createCell(v, cls);
+                    if (colCount === 8 && i === 7) c.innerHTML = `<span>${v}</span> <i class="fas fa-caret-down ml-auto opacity-40 text-[10px]"></i>`;
+                    c.onclick = (e) => { e.stopPropagation(); selectCell(l.data.length, i); if(colCount === 8 && i===7) showTotalDropdown(e); };
+                    grid.appendChild(c);
+                });
+            }
+        }
+
+        function selectCell(r, c) {
+            const l = lessons[state.currentIdx];
+            const fb = document.getElementById('formula-bar');
+
+            if (state.currentIdx === 2 && state.activeCell.r === 1 && state.activeCell.c === 7) {
+                if (r === 1 && (c === 4 || c === 5)) {
+                    const head = l.data[0][c];
+                    if(!fb.value.includes('=')) fb.value = '=';
+                    fb.value += `[@${head}]`;
+                    fb.focus();
+                    checkAllTasks();
+                    return;
+                }
+            }
+
+            state.activeCell = { r, c };
+            document.getElementById('address-box').innerText = (c < 0 || r < 0) ? "" : "cell " + String.fromCharCode(65+c) + (r+1);
+            
+            const val = (l.data[r] && l.data[r][c]) ? l.data[r][c] : "";
+            if (state.isTable && r > 0 && r < l.data.length) {
+                const head = l.data[0][c];
+                if (state.currentIdx === 2 && c === 7 && val === "") { fb.value = ""; } 
+                else { fb.value = head ? `=[@${head}]` : val; }
+            } else fb.value = val;
+
+            checkAllTasks();
+            refreshGrid();
+            renderSidebar();
+        }
+
+        function handleFormulaBarFocus() {
+            state.formulaBarFocused = true;
+            checkAllTasks();
+            renderSidebar();
+        }
+
+        function handleFormulaInput(e, val) {
+            if (e.key === 'Enter') {
+                const l = lessons[state.currentIdx];
+                if (state.currentIdx === 2 && state.activeCell.r === 1 && state.activeCell.c === 7) {
+                    if (val.toLowerCase().includes('qty') && val.toLowerCase().includes('price') && val.includes('*')) {
+                        l.data.slice(1).forEach(row => row[7] = parseInt(row[4]) * parseInt(row[5]));
+                        refreshGrid();
+                        showToast("Calculated Column Processed!");
+                        spawnConfetti();
+                    }
+                }
+                checkAllTasks();
+                refreshGrid();
+                e.target.blur();
+            }
+        }
+
+        function switchRibbon(t) {
+            state.activeTab = t;
+            document.getElementById('ribbon-home').style.display = (t === 'home') ? 'flex' : 'none';
+            document.getElementById('ribbon-design').style.display = (t === 'design') ? 'flex' : 'none';
+            document.querySelectorAll('.ribbon-tab').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(`tab-${t}`).classList.add('active');
+            checkAllTasks();
+            renderSidebar();
+        }
+
+        function handleTableConversion() {
+            if (state.currentIdx === 0) {
+                state.isTable = true;
+                showToast("Converted to Table Object!");
+                spawnConfetti();
+                switchRibbon('design');
+                document.getElementById('tab-design').classList.remove('hidden');
+                checkAllTasks();
+                refreshGrid();
+            }
+        }
+
+        function handleRemoveDuplicates() {
+            if (state.currentIdx === 5 && state.isTable) {
+                const l = lessons[5];
+                const header = l.data[0];
+                const rows = l.data.slice(1);
+                const uniqueRows = [];
+                const seen = new Set();
+                rows.forEach(r => {
+                    const str = JSON.stringify(r);
+                    if (!seen.has(str)) { seen.add(str); uniqueRows.push(r); }
+                });
+                if (uniqueRows.length < rows.length) {
+                    l.data = [header, ...uniqueRows];
+                    state.duplicatesRemoved = true;
+                    showToast("Duplicates Removed!");
+                    spawnConfetti();
+                } else { showToast("No duplicates found."); }
+                checkAllTasks();
+                refreshGrid();
+            } else { showToast("No duplicates in this view."); }
+        }
+
+        function handleConvertToRange() {
+            if (state.currentIdx === 5 && state.isTable) {
+                state.isTable = false;
+                showToast("Converted back to Range!");
+                spawnConfetti();
+                document.getElementById('tab-design').classList.add('hidden');
+                switchRibbon('home');
+                checkAllTasks();
+                refreshGrid();
+            }
+        }
+
+        function handleNameFocus() { if (state.currentIdx === 1) { lessons[1].steps[1].done = true; checkAllTasks(); renderSidebar(); } }
+        function handleNameChange(v) { state.tableName = v; if (state.currentIdx === 1 && v === "tbl_Sales") { showToast("Name Updated!"); spawnConfetti(); } checkAllTasks(); }
+        function handleTotalRow(c) { state.hasTotal = c; refreshGrid(); checkAllTasks(); renderSidebar(); if (state.currentIdx === 3 && c) { showToast("Total Row Active!"); } }
+        function showTotalDropdown(e) { const d = document.getElementById('total-dropdown'); d.style.left = (e.clientX - 60) + 'px'; d.style.top = (e.clientY + 10) + 'px'; d.classList.remove('hidden'); }
+        function hideTotalDropdown() { document.getElementById('total-dropdown').classList.add('hidden'); }
+        
+        function calculateTotalValue(type) {
+            const l = lessons[state.currentIdx];
+            const colIdx = l.data[0].indexOf('Revenue');
+            if (colIdx === -1) { state.totalVal = "0"; return; }
+            const values = l.data.slice(1).map(row => parseFloat(row[colIdx])).filter(v => !isNaN(v));
+            let result = 0;
+            if (type === 'Sum') result = values.reduce((a, b) => a + b, 0);
+            else if (type === 'Average') result = values.length ? (values.reduce((a, b) => a + b, 0) / values.length).toFixed(1) : 0;
+            else if (type === 'Count') result = values.length;
+            else if (type === 'Max') result = values.length ? Math.max(...values) : 0;
+            else if (type === 'Min') result = values.length ? Math.min(...values) : 0;
+            state.totalVal = result.toString();
+            state.appliedTotalType = type;
+        }
+
+        function setTotalType(type) {
+            calculateTotalValue(type);
+            hideTotalDropdown();
+            refreshGrid();
+            checkAllTasks();
+            renderSidebar();
+            if (state.currentIdx === 3 && type === 'Average') {
+                showToast(`${type} Applied!`);
+                spawnConfetti();
+            }
+        }
+
+        function handleInsertSlicer() { 
+            const o = document.getElementById('slicer-overlay'); 
+            if (o.classList.contains('hidden')) { 
+                o.classList.remove('hidden'); 
+                setTimeout(() => { o.style.opacity = '1'; o.style.transform = 'translateY(0)'; }, 10); 
+            } else { 
+                o.style.opacity = '0'; 
+                o.style.transform = 'translateY(10px)'; 
+                setTimeout(() => o.classList.add('hidden'), 300); 
+            } 
+            checkAllTasks();
+        }
+        
+        function applySlicerFilter(c) { state.filter = c; document.querySelectorAll('.slicer-btn').forEach(b => b.classList.toggle('active', b.innerText === c)); if (state.currentIdx === 4 && c === 'Electronics') { showToast(`Filtering by ${c}`); spawnConfetti(); } checkAllTasks(); refreshGrid(); renderSidebar(); }
+
+        function checkAllTasks() {
+            const l = lessons[state.currentIdx];
+            l.steps.forEach((s, i) => { 
+                // Contextual checking for "Select the 'Table Design' tab."
+                if ((state.currentIdx === 1 || state.currentIdx === 3 || state.currentIdx === 4 || state.currentIdx === 5) && i === 0) {
+                    if (state.activeTab === "design") s.done = true;
+                }
+                
+                // Specific checks for Tools Lesson (Index 3)
+                if (state.currentIdx === 3) {
+                    if (i === 1 && state.hasTotal) s.done = true;
+                    if (i === 2 && state.appliedTotalType === "Average") s.done = true;
+                }
+
+                if (s.check && s.check(l)) s.done = true; 
+            });
+            renderSidebar();
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const total = lessons.reduce((a, b) => a + b.steps.length, 0);
+            const done = lessons.reduce((a, b) => a + b.steps.filter(s => s.done).length, 0);
+            const pct = Math.round((done / total) * 100);
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+            document.getElementById('progress-label').innerText = `${pct}% Mastery`;
+        }
+
+        function createCell(t, c) { const d = document.createElement('div'); d.className = c; d.innerText = t; return d; }
+        function renderSidebar() {
+            const c = document.getElementById('instructions-container');
+            const l = lessons[state.currentIdx];
+            c.innerHTML = `<div class="mb-2"><h3 class="text-green-400 font-bold text-base">${l.title}</h3><p class="text-slate-400 text-xs mt-1 leading-relaxed">${l.desc}</p></div>
+                <div class="space-y-3 pt-4">${l.steps.map((s, i) => `<div class="step-item p-3 bg-slate-800 rounded flex gap-4 items-start ${s.done ? 'completed' : ''}">
+                <div class="task-number text-base">${i + 1}</div>
+                <span class="task-text text-sm leading-tight ${s.done ? 'text-slate-400 is-done' : 'text-slate-200'}">${s.text}</span></div>`).join('')}</div>`;
+        }
+        function showToast(m) { const t = document.getElementById('toast'); document.getElementById('toast-msg').innerText = m; t.classList.remove('opacity-0', 'translate-y-10'); t.classList.add('opacity-100', 'translate-y-0'); setTimeout(() => { t.classList.add('opacity-0', 'translate-y-10'); t.classList.remove('opacity-100', 'translate-y-0'); }, 2500); }
+        function spawnConfetti() { const a = document.getElementById('workbook-area'); for (let i = 0; i < 30; i++) { const c = document.createElement('div'); c.className = 'confetti'; c.style.left = Math.random() * 100 + '%'; c.style.backgroundColor = ['#22c55e', '#3b82f6', '#eab308', '#ec4899'][Math.floor(Math.random() * 3)]; a.appendChild(c); setTimeout(() => c.remove(), 3000); } }
+        
+        init();
+    </script>
+</body>
+</html>
