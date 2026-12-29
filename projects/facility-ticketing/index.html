@@ -25,13 +25,23 @@
       <p class="mt-3 text-sm leading-relaxed text-umber">
         A SharePoint-based request workflow that replaces scattered email tracking with visible status and durable history.
       </p>
-      <p class="mt-4 text-xs font-bold text-steel">~300 users · ~20 facility tickets per week</p>
+      <p class="mt-4 text-xs font-bold text-steel">~300 users · ~20 facility tickets per week · July–October design and test cycle</p>
     </section>
 
     <section class="rounded-md border border-umber/20 bg-white p-5">
       <h2 class="text-sm font-bold uppercase tracking-wider">The challenge</h2>
       <p class="mt-2 text-sm leading-relaxed text-umber">
-        Facility requests were tracked through email, making status difficult to see and creating no reliable history of follow-up.
+        Facility requests were tracked through email, making status and task ownership difficult to see. That made duplicate work more likely and limited the team's ability to build a reliable picture of work orders and recurring building needs.
+      </p>
+    </section>
+
+    <section class="rounded-md border border-umber/20 bg-white p-5">
+      <h2 class="text-sm font-bold uppercase tracking-wider">My role & delivery</h2>
+      <p class="mt-2 text-sm leading-relaxed text-umber">
+        Over a three-month design and testing process from July through October, I designed the SharePoint list and built a form prototype in a colleague's SharePoint site. My coworker then built the form from that prototype. We held multiple calls before final deployment to work through the design and readiness.
+      </p>
+      <p class="mt-3 text-sm leading-relaxed text-umber">
+        During testing and use, when an issue came up, I reviewed the supplied error screenshots, made the correction, and shared screenshots with an explanation of what changed.
       </p>
     </section>
 
@@ -39,7 +49,8 @@
       <h2 class="text-sm font-bold uppercase tracking-wider">The workflow</h2>
       <ul class="mt-3 space-y-2 text-sm leading-relaxed text-umber">
         <li><strong class="text-espresso">Conditional intake:</strong> SharePoint form fields branch based on issue type so requesters see relevant questions.</li>
-        <li><strong class="text-espresso">Purpose-built views:</strong> JSON column and view formatting support a gallery-style <em>My Facility Requests</em> view and a tabular <em>Facility Work Orders</em> view.</li>
+        <li><strong class="text-espresso">Role-aware views:</strong> Custom views were implemented to shape access for different users, including <em>My Facility Requests</em> so employees can return to their tickets and a tabular <em>Facility Work Orders</em> view for staff coordinating work.</li>
+        <li><strong class="text-espresso">Visible assignment:</strong> Staff can see who is assigned to each task, helping prevent duplicate effort and support continuity when work is handed off.</li>
         <li><strong class="text-espresso">Durable history:</strong> An append-only activity log records timestamped, user-attributed replies without overwriting earlier notes.</li>
       </ul>
     </section>
@@ -50,7 +61,7 @@
         SharePoint Online Lists, conditional form logic, JSON formatting, Excel CSV exports, PivotTables, and Power Query.
       </p>
       <p class="mt-3 text-sm leading-relaxed text-umber">
-        The live internal workflow gives requesters and staff clearer status and preserves follow-up history. CSV-based reporting supports root-cause analysis.
+        The live internal workflow gives employees a place to return to their requests and makes task ownership visible to staff. Compiled ticket data helps the team better track work orders and understand building needs, supports continuity, and reduces duplicate work. CSV-based reporting supports root-cause analysis.
       </p>
     </section>
     <section class="rounded-md border border-umber/20 bg-white p-5">
