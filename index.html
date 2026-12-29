@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#F7F4EE">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="Brianna A. Brown's portfolio of operational systems, technical training, reporting, and user-centered technology projects for public service.">
   <title>Brianna A. Brown | Technology Support & Systems Portfolio</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -12,34 +12,36 @@
       theme: {
         extend: {
           colors: {
-            espresso: '#3B281E',
-            umber: '#5C4033',
-            paper: '#F7F4EE',
-            ochre: '#C9962B',
-            moss: '#2F5D46',
-            steel: '#2C5372',
+            espresso: '#17324D',
+            umber: '#3E5F79',
+            paper: '#FFFFFF',
+            ochre: '#C45010',
+            moss: '#1D5F91',
+            steel: '#174A73',
           }
         }
       }
     };
   </script>
 </head>
-<body class="bg-paper font-sans text-espresso antialiased selection:bg-espresso selection:text-paper">
-  <header class="sticky top-0 z-10 border-b border-umber/20 bg-paper/95 backdrop-blur">
+<body class="bg-paper font-sans text-espresso antialiased selection:bg-ochre selection:text-white">
+  <header class="sticky top-0 z-10 border-b border-umber/20 bg-white/95 backdrop-blur">
     <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-4">
       <a href="#" class="text-base font-bold tracking-tight">Brianna A. Brown</a>
       <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-5 text-xs font-semibold text-umber">
         <a href="#systems" class="transition-colors hover:text-espresso">Systems</a>
         <a href="#support" class="transition-colors hover:text-espresso">User Support</a>
         <a href="#approach" class="transition-colors hover:text-espresso">Approach</a>
-        <a href="./LearningResume.pdf" target="_blank" rel="noopener" class="rounded bg-espresso px-3 py-2 text-paper transition-colors hover:bg-umber">
+        <a href="./LearningResume.pdf" target="_blank" rel="noopener" class="rounded bg-ochre px-3 py-2 text-white transition-colors hover:bg-espresso">
           Resume PDF
         </a>
       </nav>
     </div>
   </header>
 
-  <main class="mx-auto max-w-5xl space-y-11 px-5 py-9">
+  <main class="mx-auto max-w-6xl px-5 py-9">
+    <div class="grid items-start gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <div class="order-1 min-w-0 space-y-11 lg:col-start-2 lg:row-start-1">
     <section class="rounded-lg border border-umber/20 bg-white p-6 sm:p-8">
       <p class="mb-2 text-[11px] font-bold uppercase tracking-[0.18em] text-steel">
         Technology support · Systems · Public service
@@ -222,12 +224,40 @@
             </p>
           </div>
           <a href="./LearningResume.pdf" target="_blank" rel="noopener"
-            class="shrink-0 rounded border border-espresso px-4 py-2.5 text-xs font-semibold transition-colors hover:bg-espresso hover:text-paper">
+            class="shrink-0 rounded border border-ochre bg-ochre px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-espresso">
             Resume PDF
           </a>
         </div>
       </div>
     </section>
+      </div>
+      <aside aria-labelledby="skills-title" class="order-2 h-fit rounded-lg border border-ochre bg-steel p-5 text-white lg:sticky lg:top-24 lg:col-start-1 lg:row-start-1 lg:order-1">
+        <p class="inline-block rounded bg-ochre px-2 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-white">Tools & capabilities</p>
+        <h2 id="skills-title" class="mt-1 text-lg font-bold">Technical Skills</h2>
+        <div class="mt-4 space-y-4 text-xs leading-relaxed">
+          <section>
+            <h3 class="border-l-2 border-ochre pl-2 font-bold text-white">Microsoft 365 systems</h3>
+            <p class="mt-1 text-white/90">SharePoint Online, Lists, form prototypes, conditional logic, JSON formatting, custom views</p>
+          </section>
+          <section class="border-t border-white/20 pt-3">
+            <h3 class="border-l-2 border-ochre pl-2 font-bold text-white">Reporting & analysis</h3>
+            <p class="mt-1 text-white/90">Power BI, Excel, CSV exports, PivotTables, Power Query, OneDrive response data</p>
+          </section>
+          <section class="border-t border-white/20 pt-3">
+            <h3 class="border-l-2 border-ochre pl-2 font-bold text-white">Applications & automation</h3>
+            <p class="mt-1 text-white/90">Power Apps, Microsoft Forms, Outlook VBA macros</p>
+          </section>
+          <section class="border-t border-white/20 pt-3">
+            <h3 class="border-l-2 border-ochre pl-2 font-bold text-white">Web & learning tools</h3>
+            <p class="mt-1 text-white/90">HTML, CSS, JavaScript, PowerPoint, iSpring</p>
+          </section>
+          <section class="border-t border-white/20 pt-3">
+            <h3 class="border-l-2 border-ochre pl-2 font-bold text-white">Technical support</h3>
+            <p class="mt-1 text-white/90">Screenshot-based troubleshooting, error documentation, user guidance, live training, workflow testing</p>
+          </section>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <footer class="border-t border-umber/20 bg-white">
