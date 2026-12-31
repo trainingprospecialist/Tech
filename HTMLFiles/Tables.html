@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Excel Tables - Interactive Workbook</title>
+    <link rel="stylesheet" href="../assets/accessibility.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
@@ -159,14 +160,15 @@
     </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden text-slate-800" onclick="hideTotalDropdown()">
+    <a class="skip-link" href="#workbook-area">Skip to interactive workbook</a>
 
     <!-- App Header -->
     <div class="bg-[#217346] text-white p-2 flex items-center justify-between shadow-md z-50">
         <div class="flex items-center gap-3 ml-2">
             <i class="fas fa-file-excel text-xl"></i>
             <div class="flex flex-col leading-none">
-                <span class="text-[10px] font-bold uppercase opacity-70 tracking-widest">Excel Training</span>
-                <span class="text-sm font-semibold">Excel_Table_Workbook.xlsx</span>
+                <span class="text-[10px] font-bold uppercase opacity-70 tracking-widest">Fictional practice dataset</span>
+                <span class="text-sm font-semibold">Excel_Practice_Workbook.xlsx</span>
             </div>
         </div>
         <div class="flex items-center gap-6 mr-4">

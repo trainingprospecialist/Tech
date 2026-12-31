@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Facility Ticketing Automation | Brianna A. Brown</title>
+  <link rel="stylesheet" href="../../assets/accessibility.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { theme: { extend: { colors: {
@@ -13,14 +14,15 @@
   </script>
 </head>
 <body class="bg-paper font-sans text-espresso antialiased">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="border-b border-umber/20 bg-white">
     <div class="mx-auto max-w-3xl px-5 py-4">
       <a href="../../index.html#systems" class="text-xs font-semibold text-steel hover:text-espresso">← Back to portfolio</a>
     </div>
   </header>
-  <main class="mx-auto max-w-3xl space-y-6 px-5 py-9">
+  <main id="main-content" tabindex="-1" class="mx-auto max-w-3xl space-y-6 px-5 py-9">
     <section>
-      <p class="text-[11px] font-bold uppercase tracking-widest text-steel">Systems · Live internal workflow</p>
+      <p class="text-[11px] font-bold uppercase tracking-widest text-steel">Systems · Production workflow</p>
       <h1 class="mt-2 text-3xl font-bold leading-tight">Facility Ticketing Automation</h1>
       <p class="mt-3 text-sm leading-relaxed text-umber">
         A SharePoint-based request workflow that replaces scattered email tracking with visible status and durable history.
@@ -36,7 +38,7 @@
     </section>
 
     <section class="rounded-md border border-umber/20 bg-white p-5">
-      <h2 class="text-sm font-bold uppercase tracking-wider">My role & delivery</h2>
+      <h2 class="text-sm font-bold uppercase tracking-wider">My contribution</h2>
       <p class="mt-2 text-sm leading-relaxed text-umber">
         Over a three-month design and testing process from July through October, I designed the SharePoint list and built a form prototype in a colleague's SharePoint site. My coworker then built the form from that prototype. We held multiple calls before final deployment to work through the design and readiness.
       </p>
@@ -56,16 +58,54 @@
     </section>
 
     <section class="rounded-md border border-umber/20 bg-white p-5">
-      <h2 class="text-sm font-bold uppercase tracking-wider">Tools & outcome</h2>
+      <h2 class="text-sm font-bold uppercase tracking-wider">Technologies</h2>
       <p class="mt-2 text-sm leading-relaxed text-umber">
-        SharePoint Online Lists, conditional form logic, JSON formatting, Excel CSV exports, PivotTables, and Power Query.
+        SharePoint Online, Microsoft Lists, conditional form logic, custom views, JSON formatting, permissions, append-only activity tracking, Excel CSV exports, PivotTables, and Power Query.
       </p>
-      <p class="mt-3 text-sm leading-relaxed text-umber">
+    </section>
+
+    <section class="rounded-md border border-umber/20 bg-white p-5">
+      <h2 class="text-sm font-bold uppercase tracking-wider">Outcome</h2>
+      <p class="mt-2 text-sm leading-relaxed text-umber">
         The live internal workflow gives employees a place to return to their requests and makes task ownership visible to staff. Compiled ticket data helps the team better track work orders and understand building needs, supports continuity, and reduces duplicate work. CSV-based reporting supports root-cause analysis.
       </p>
     </section>
+
     <section class="rounded-md border border-umber/20 bg-white p-5">
-      <h2 class="text-sm font-bold uppercase tracking-wider text-steel">System screenshots</h2>
+      <h2 class="text-sm font-bold uppercase tracking-wider">Testing and validation</h2>
+      <ul class="mt-3 grid gap-2 text-sm leading-relaxed text-umber sm:grid-cols-2">
+        <li>Tested conditional fields for request types.</li>
+        <li>Tested role-aware views so employees can return to their own tickets.</li>
+        <li>Confirmed status and cancellation controls.</li>
+        <li>Confirmed assignment behavior and task ownership visibility.</li>
+        <li>Reviewed activity-history preservation.</li>
+        <li>Validated the experience with project partners over multiple calls.</li>
+        <li>Supported reported issues after implementation with annotated screenshots and explanations.</li>
+      </ul>
+    </section>
+
+    <section class="rounded-md border border-ochre/40 bg-white p-5">
+      <h2 class="text-sm font-bold uppercase tracking-wider">Project artifacts · Sanitized validation checklist</h2>
+      <p class="mt-2 text-xs leading-relaxed text-umber">The checklist below shows validation objectives; it does not imply a formal accessibility audit or a separate report reconciliation exercise.</p>
+      <div class="mt-3 overflow-x-auto">
+        <table class="w-full min-w-[36rem] border-collapse text-left text-xs">
+          <caption class="sr-only">Facility request workflow validation checklist</caption>
+          <thead><tr class="border-b border-umber/25 text-steel"><th scope="col" class="p-2">Test area</th><th scope="col" class="p-2">Validation objective</th></tr></thead>
+          <tbody class="text-umber">
+            <tr class="border-b border-umber/10"><th scope="row" class="p-2 font-semibold text-espresso">Form logic</th><td class="p-2">Relevant fields appear for the selected request type.</td></tr>
+            <tr class="border-b border-umber/10"><th scope="row" class="p-2 font-semibold text-espresso">Views</th><td class="p-2">Employees can return to their requests; staff can review work orders.</td></tr>
+            <tr class="border-b border-umber/10"><th scope="row" class="p-2 font-semibold text-espresso">Assignment</th><td class="p-2">Assigned staff appear at the appropriate workflow stage.</td></tr>
+            <tr class="border-b border-umber/10"><th scope="row" class="p-2 font-semibold text-espresso">Status</th><td class="p-2">Status and cancellation controls reflect the current action.</td></tr>
+            <tr class="border-b border-umber/10"><th scope="row" class="p-2 font-semibold text-espresso">History</th><td class="p-2">New replies are recorded without deleting earlier notes.</td></tr>
+            <tr class="border-b border-umber/10"><th scope="row" class="p-2 font-semibold text-espresso">Permissions</th><td class="p-2">Each user role can access only its appropriate content and view.</td></tr>
+            <tr><th scope="row" class="p-2 font-semibold text-espresso">Accessibility review</th><td class="p-2">Labels, keyboard access, contrast, and instructions are included as review prompts.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-[11px] text-umber">Sanitized demonstration created for portfolio use. No confidential or production data is displayed.</p>
+    </section>
+    <section class="rounded-md border border-umber/20 bg-white p-5">
+      <h2 class="text-sm font-bold uppercase tracking-wider text-steel">Sanitized system artifacts</h2>
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
         <figure class="overflow-hidden rounded-md border border-umber/15 bg-paper">
           <a href="../../SharePointImages/Facility%20Request%20Form%20.png" target="_blank" rel="noopener"
@@ -74,27 +114,27 @@
               alt="Facility Request form cover with a New Request button"
               class="h-56 w-full object-contain transition-transform duration-200 hover:scale-[1.02]">
           </a>
-          <figcaption class="border-t border-umber/15 px-3 py-2 text-xs text-umber">Facility Request entry point</figcaption>
+          <figcaption class="border-t border-umber/15 px-3 py-2 text-xs text-umber">Generic request entry point: employees start a new facility ticket here.</figcaption>
         </figure>
 
         <figure class="overflow-hidden rounded-md border border-umber/15 bg-paper">
-          <a href="../../SharePointImages/gallery/facility-request-submit.png" target="_blank" rel="noopener"
-            aria-label="Open the redacted Facility Request submission form screenshot">
-            <img src="../../SharePointImages/gallery/facility-request-submit.png"
-              alt="Facility Request submission form preview; account details are redacted"
+          <a href="../../SharePointImages/gallery/facility-conditional-logic-demo.svg" target="_blank" rel="noopener"
+            aria-label="Open the sanitized conditional request form logic diagram">
+            <img src="../../SharePointImages/gallery/facility-conditional-logic-demo.svg"
+              alt="Sanitized diagram showing request type selection revealing relevant fields and assignment controls"
               class="h-56 w-full object-contain transition-transform duration-200 hover:scale-[1.02]">
           </a>
-          <figcaption class="border-t border-umber/15 px-3 py-2 text-xs text-umber">Request submission form</figcaption>
+          <figcaption class="border-t border-umber/15 px-3 py-2 text-xs text-umber">Conditional logic reveals assignment controls only when the request reaches the appropriate workflow stage.</figcaption>
         </figure>
 
         <figure class="overflow-hidden rounded-md border border-umber/15 bg-paper">
-          <a href="../../SharePointImages/gallery/facility-request-cancel.png" target="_blank" rel="noopener"
-            aria-label="Open the redacted Facility Request cancellation view screenshot">
-            <img src="../../SharePointImages/gallery/facility-request-cancel.png"
-              alt="Facility Request list with location and request descriptions redacted"
+          <a href="../../SharePointImages/gallery/facility-work-order-flow-demo.svg" target="_blank" rel="noopener"
+            aria-label="Open the sanitized work order status and role-aware views diagram">
+            <img src="../../SharePointImages/gallery/facility-work-order-flow-demo.svg"
+              alt="Sanitized flow diagram showing submitted, assigned, in-progress, and closed states plus requester and work-order views"
               class="h-56 w-full object-contain transition-transform duration-200 hover:scale-[1.02]">
           </a>
-          <figcaption class="border-t border-umber/15 px-3 py-2 text-xs text-umber">Request status and cancellation controls</figcaption>
+          <figcaption class="border-t border-umber/15 px-3 py-2 text-xs text-umber">Role-aware views distinguish employee ticket follow-up from staff work-order coordination.</figcaption>
         </figure>
 
         <figure class="overflow-hidden rounded-md border border-umber/15 bg-paper">
@@ -104,13 +144,17 @@
               alt="SharePoint conditional formula that shows the Assigned to field when status is In Progress"
               class="h-56 w-full object-contain transition-transform duration-200 hover:scale-[1.02]">
           </a>
-          <figcaption class="border-t border-umber/15 px-3 py-2 text-xs text-umber">Conditional visibility for Assigned to</figcaption>
+          <figcaption class="border-t border-umber/15 px-3 py-2 text-xs text-umber">Conditional field rule: assignment controls appear when status is In Progress.</figcaption>
         </figure>
       </div>
       <p class="mt-3 text-[11px] leading-relaxed text-umber">
-        Gallery copies mask staff names, account details, request descriptions, and specific locations.
+        The gallery uses a generic form cover, a non-sensitive conditional-logic example, and synthetic diagrams. No production requests or location details are shown.
       </p>
     </section>
   </main>
+  <footer class="border-t border-umber/20 bg-white px-5 py-4 text-center text-xs text-umber">
+    <a class="font-semibold text-steel" href="../../index.html">Return to portfolio</a>
+    <span class="px-2">·</span><a class="font-semibold text-steel" href="../../privacy.html">Portfolio data and privacy</a>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title description">
+  <title id="title">Sanitized facility request conditional form demonstration</title>
+  <desc id="description">A synthetic flow diagram showing how selecting a request type reveals relevant form fields. No production form data is shown.</desc>
+  <rect width="960" height="420" rx="24" fill="#FFFFFF"/>
+  <text x="48" y="58" fill="#17324D" font-family="Arial,sans-serif" font-size="24" font-weight="700">Conditional request form logic</text>
+  <rect x="48" y="120" width="230" height="120" rx="14" fill="#174A73"/>
+  <text x="163" y="166" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">Select request type</text>
+  <text x="163" y="199" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">Required starting field</text>
+  <path d="M288 180h60m-12-12 12 12-12 12" fill="none" stroke="#C45010" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="360" y="120" width="240" height="120" rx="14" fill="#F2F6FA" stroke="#174A73" stroke-width="2"/>
+  <text x="480" y="166" fill="#17324D" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">Apply field rules</text>
+  <text x="480" y="199" fill="#3E5F79" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">Show only relevant questions</text>
+  <path d="M610 180h54m-12-12 12 12-12 12" fill="none" stroke="#C45010" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="676" y="82" width="236" height="88" rx="14" fill="#F2F6FA" stroke="#D8E2EA" stroke-width="2"/>
+  <text x="794" y="119" fill="#17324D" font-family="Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle">Relevant details</text>
+  <text x="794" y="145" fill="#3E5F79" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">Request-specific inputs</text>
+  <rect x="676" y="190" width="236" height="88" rx="14" fill="#F2F6FA" stroke="#D8E2EA" stroke-width="2"/>
+  <text x="794" y="227" fill="#17324D" font-family="Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle">Assignment controls</text>
+  <text x="794" y="253" fill="#3E5F79" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">Visible at the right status</text>
+  <path d="M665 180v54h6M665 180v-54h6" fill="none" stroke="#C45010" stroke-width="4" stroke-linecap="round"/>
+  <text x="48" y="342" fill="#3E5F79" font-family="Arial,sans-serif" font-size="15">Sanitized demonstration created for portfolio use. No production data is shown.</text>
+</svg>

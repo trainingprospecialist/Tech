@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#FFFFFF">
   <meta name="description" content="Brianna A. Brown's portfolio of operational systems, technical training, reporting, and user-centered technology projects for public service.">
   <title>Brianna A. Brown | Technology Support & Systems Portfolio</title>
+  <link rel="stylesheet" href="./assets/accessibility.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -25,21 +26,25 @@
   </script>
 </head>
 <body class="bg-paper font-sans text-espresso antialiased selection:bg-ochre selection:text-white">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="sticky top-0 z-10 border-b border-umber/20 bg-white/95 backdrop-blur">
     <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-4">
       <a href="#" class="text-base font-bold tracking-tight">Brianna A. Brown</a>
       <nav aria-label="Main navigation" class="flex flex-wrap items-center gap-5 text-xs font-semibold text-umber">
+        <a href="#about" class="transition-colors hover:text-espresso">About</a>
         <a href="#systems" class="transition-colors hover:text-espresso">Systems</a>
-        <a href="#support" class="transition-colors hover:text-espresso">User Support</a>
+        <a href="#technical-support" class="transition-colors hover:text-espresso">Technical Support</a>
+        <a href="#interactive-demos" class="transition-colors hover:text-espresso">Interactive Demos</a>
         <a href="#approach" class="transition-colors hover:text-espresso">Approach</a>
         <a href="./LearningResume.pdf" target="_blank" rel="noopener" class="rounded bg-ochre px-3 py-2 text-white transition-colors hover:bg-espresso">
-          Resume PDF
+          Résumé
         </a>
+        <a href="#contact" class="transition-colors hover:text-espresso">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main class="mx-auto max-w-6xl px-5 py-9">
+  <main id="main-content" tabindex="-1" class="mx-auto max-w-6xl px-5 py-9">
     <div class="grid items-start gap-6 lg:grid-cols-[15rem_minmax(0,1fr)]">
       <div class="order-1 min-w-0 space-y-11 lg:col-start-2 lg:row-start-1">
     <section class="rounded-lg border border-umber/20 bg-white p-6 sm:p-8">
@@ -57,9 +62,37 @@
         </div>
         <a href="./LearningResume.pdf" target="_blank" rel="noopener"
           class="shrink-0 self-start rounded border border-espresso px-4 py-2.5 text-xs font-semibold transition-colors hover:bg-espresso hover:text-paper sm:self-auto">
-          View Resume PDF
+          View résumé PDF
         </a>
       </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title" class="scroll-mt-24 space-y-4">
+      <div class="rounded-lg border border-ochre/30 bg-white p-5 sm:p-6">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-ochre">About</p>
+        <h2 id="about-title" class="mt-1 text-xl font-bold">A technical timeline rooted in service operations</h2>
+        <p class="mt-3 text-sm leading-relaxed text-umber">
+          I am a Principal Court Analyst with more than five years of experience supporting digital platforms, developing operational solutions, administering enterprise learning systems, managing SharePoint access, troubleshooting technical issues, and using data to improve services.
+        </p>
+        <div class="mt-4 grid gap-4 border-t border-umber/15 pt-4 sm:grid-cols-2">
+          <div>
+            <h3 class="text-xs font-bold text-steel">Since 2023 · Enterprise learning systems</h3>
+            <p class="mt-1 text-xs leading-relaxed text-umber">Administer enterprise learning platforms, including KnowBe4 and the former Microsoft Community platform. Manage assignments, publishing, access support, reporting, and analysis of Active Directory synchronization issues.</p>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold text-steel">Earlier systems and operations work</h3>
+            <p class="mt-1 text-xs leading-relaxed text-umber">Supported SharePoint access for approximately 100 users, improved DocuSign workflows, analyzed operational data in Excel, developed Power BI reporting, and coordinated services across staff, vendors, and providers.</p>
+          </div>
+        </div>
+      </div>
+      <section aria-labelledby="selected-highlights-title" class="grid gap-2 sm:grid-cols-2 xl:grid-cols-5">
+        <h3 id="selected-highlights-title" class="sr-only">Selected experience highlights</h3>
+        <div class="rounded-md border border-umber/15 bg-white p-3"><strong class="block text-lg text-ochre">5+ years</strong><span class="text-[11px] text-umber">Supporting systems and digital workflows</span></div>
+        <div class="rounded-md border border-umber/15 bg-white p-3"><strong class="block text-lg text-ochre">~16,000</strong><span class="text-[11px] text-umber">Employees in enterprise learning programs</span></div>
+        <div class="rounded-md border border-umber/15 bg-white p-3"><strong class="block text-lg text-ochre">20,000+</strong><span class="text-[11px] text-umber">Users reached through a centralized information hub</span></div>
+        <div class="rounded-md border border-umber/15 bg-white p-3"><strong class="block text-lg text-ochre">13 districts</strong><span class="text-[11px] text-umber">Covered by statewide onboarding reporting</span></div>
+        <div class="rounded-md border border-umber/15 bg-white p-3"><strong class="block text-lg text-ochre">~300 users</strong><span class="text-[11px] text-umber">Supported by the facility request workflow</span></div>
+      </section>
     </section>
 
     <section aria-labelledby="strengths-title" class="space-y-4">
@@ -96,7 +129,7 @@
       <div class="grid gap-4 md:grid-cols-2">
         <article class="flex flex-col rounded-md border border-umber/20 bg-white p-5">
           <div class="mb-2 flex items-center justify-between gap-2 text-[11px] font-semibold text-steel">
-            <span class="rounded bg-steel/10 px-2 py-1">Live internal workflow</span>
+            <span class="rounded bg-steel/10 px-2 py-1">Production workflow</span>
             <span>SharePoint · Excel · Power Query</span>
           </div>
           <h3 class="text-lg font-bold">Facility Ticketing Automation</h3>
@@ -116,13 +149,13 @@
           </p>
           <a href="./projects/facility-ticketing/index.html"
             class="mt-3 inline-flex w-fit items-center gap-2 rounded bg-steel px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-espresso">
-            Learn More <span aria-hidden="true">→</span>
+          View Facility Ticketing Case Study <span aria-hidden="true">→</span>
           </a>
         </article>
 
         <article class="flex flex-col rounded-md border border-umber/20 bg-white p-5">
           <div class="mb-2 flex items-center justify-between gap-2 text-[11px] font-semibold text-steel">
-            <span class="rounded bg-steel/10 px-2 py-1">Statewide pipeline</span>
+            <span class="rounded bg-steel/10 px-2 py-1">Production workflow</span>
             <span>Forms · OneDrive · Power BI</span>
           </div>
           <h3 class="text-lg font-bold">Statewide Onboarding Form Pipeline</h3>
@@ -142,25 +175,45 @@
           </p>
           <a href="./projects/onboarding-pipeline/index.html"
             class="mt-3 inline-flex w-fit items-center gap-2 rounded bg-steel px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-espresso">
-            Learn More <span aria-hidden="true">→</span>
+            View Onboarding Pipeline Case Study <span aria-hidden="true">→</span>
           </a>
+        </article>
+      </div>
+      <div class="grid gap-4 md:grid-cols-2">
+        <article class="flex flex-col rounded-md border border-umber/20 bg-white p-5">
+          <div class="mb-2 flex items-center justify-between gap-2 text-[11px] font-semibold text-steel">
+            <span class="rounded bg-steel/10 px-2 py-1">Production workflow</span>
+            <span>KnowBe4 · Microsoft Community · Active Directory</span>
+          </div>
+          <h3 class="text-lg font-bold">Enterprise LMS Administration & Technical Support</h3>
+          <p class="mt-3 text-sm leading-relaxed text-umber">Administration and user support for enterprise learning platforms, including assignments, publishing, reporting, troubleshooting, and synchronization analysis.</p>
+          <a href="./projects/lms-administration/index.html" class="mt-auto inline-flex w-fit rounded border border-steel px-4 py-2.5 text-xs font-semibold text-steel hover:bg-steel hover:text-white">View LMS Administration Case Study</a>
+        </article>
+        <article class="flex flex-col rounded-md border border-umber/20 bg-white p-5">
+          <div class="mb-2 flex items-center justify-between gap-2 text-[11px] font-semibold text-steel">
+            <span class="rounded bg-steel/10 px-2 py-1">Production workflow</span>
+            <span>SharePoint · Access administration</span>
+          </div>
+          <h3 class="text-lg font-bold">SharePoint Access & Permissions Administration</h3>
+          <p class="mt-3 text-sm leading-relaxed text-umber">Four years managing unit-level SharePoint access, permission groups, restricted content, broken inheritance, and user-access troubleshooting.</p>
+          <a href="./projects/sharepoint-permissions/index.html" class="mt-auto inline-flex w-fit rounded border border-steel px-4 py-2.5 text-xs font-semibold text-steel hover:bg-steel hover:text-white">View Permissions Approach</a>
         </article>
       </div>
     </section>
 
-    <section id="support" class="scroll-mt-24 space-y-4">
+    <section id="technical-support" class="scroll-mt-24 space-y-4">
       <div class="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-moss pb-2">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-moss">User Support & Technical Training</h2>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-moss">Technical Support & Learning</h2>
         <p class="text-xs text-umber">Guided practice · Facilitation · Pilot testing</p>
       </div>
 
       <div class="grid gap-4 md:grid-cols-2">
         <article class="flex flex-col rounded-md border border-umber/20 bg-white p-5">
           <div class="mb-2 flex items-center justify-between gap-2 text-[11px] font-semibold text-moss">
-            <span class="rounded bg-moss/10 px-2 py-1">Interactive pre-work + webinars</span>
+            <span class="rounded bg-moss/10 px-2 py-1">Concept demonstration + live training</span>
             <span>HTML · CSS · JavaScript · Excel</span>
           </div>
-          <h3 class="text-base font-bold">Interactive Excel Pre-Work & Live Webinars</h3>
+          <h3 class="text-base font-bold">Interactive Excel Simulation & Live Webinars</h3>
           <p class="mt-2 text-sm leading-relaxed text-umber">
             Browser-based practice lets learners rehearse safely before instructor-led Excel sessions—helpful when add-ins or embedded templates are restricted.
           </p>
@@ -169,28 +222,18 @@
             <span class="rounded bg-moss/10 px-2 py-1">Progress status</span>
             <span class="rounded bg-moss/10 px-2 py-1">Live facilitation</span>
           </div>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <a href="./HTMLFiles/Tables.html" target="_blank" rel="noopener"
-              class="rounded border border-moss px-3 py-2 text-[11px] font-semibold text-moss transition-colors hover:bg-moss hover:text-white">
-              Try Excel Tables
-            </a>
-            <a href="./HTMLFiles/SortingandFiltering.html" target="_blank" rel="noopener"
-              class="rounded border border-moss px-3 py-2 text-[11px] font-semibold text-moss transition-colors hover:bg-moss hover:text-white">
-              Try Sorting & Filtering
-            </a>
-          </div>
           <p class="mt-auto border-t border-umber/15 pt-3 text-[11px] font-bold text-moss">
             ~200 learners/month · 200-attendee beginner webinar
           </p>
           <a href="./projects/excel-prework/index.html"
-            class="mt-3 inline-flex w-fit items-center gap-2 rounded bg-moss px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-espresso">
-            Project Details <span aria-hidden="true">→</span>
+            class="mt-3 inline-flex w-fit items-center gap-2 rounded border border-moss px-4 py-2.5 text-xs font-semibold text-moss transition-colors hover:bg-moss hover:text-white">
+            View Excel Training Case Study <span aria-hidden="true">→</span>
           </a>
         </article>
 
         <article class="flex flex-col rounded-md border border-umber/20 bg-white p-5">
           <div class="mb-2 flex items-center justify-between gap-2 text-[11px] font-semibold text-moss">
-            <span class="rounded bg-moss/10 px-2 py-1">Working pilot / prototype</span>
+            <span class="rounded bg-moss/10 px-2 py-1">Pilot tested</span>
             <span>Power Apps · SharePoint Lists</span>
           </div>
           <h3 class="text-base font-bold">Video Training & Certificate Tracker</h3>
@@ -206,11 +249,39 @@
             Tested with a team · Not deployed organization-wide
           </p>
           <a href="./projects/video-certificate-tracker/index.html"
-            class="mt-3 inline-flex w-fit items-center gap-2 rounded bg-moss px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-espresso">
-            Project Details <span aria-hidden="true">→</span>
+            class="mt-3 inline-flex w-fit items-center gap-2 rounded border border-moss px-4 py-2.5 text-xs font-semibold text-moss transition-colors hover:bg-moss hover:text-white">
+            View Certificate Tracker Case Study <span aria-hidden="true">→</span>
           </a>
         </article>
       </div>
+    </section>
+
+    <section id="interactive-demos" aria-labelledby="demo-title" class="scroll-mt-24 rounded-lg border-2 border-ochre/40 bg-white p-5 sm:p-6">
+      <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-ochre">Interactive demonstration</p>
+      <h2 id="demo-title" class="mt-1 text-xl font-bold">Practice six guided Excel activities in your browser</h2>
+      <p class="mt-2 text-sm leading-relaxed text-umber">Complete six guided Excel activities directly in the browser. The simulation requires no Microsoft Excel, download, or organizational account.</p>
+      <a href="./HTMLFiles/Tables.html" class="mt-4 inline-flex rounded bg-ochre px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-espresso">Launch Interactive Excel Simulation</a>
+      <div class="mt-5 grid gap-4 border-t border-umber/15 pt-4 sm:grid-cols-2">
+        <div><h3 class="text-xs font-bold text-steel">Technical build</h3><p class="mt-1 text-xs leading-relaxed text-umber">HTML, CSS, and JavaScript simulate common Excel interactions with guided tasks, progress tracking, contextual instructions, worksheet controls, and immediate feedback.</p></div>
+        <div><h3 class="text-xs font-bold text-steel">Purpose</h3><p class="mt-1 text-xs leading-relaxed text-umber">Learners practice table conversion, naming, formulas, tools, slicers, and data cleanup before working in a live Excel workbook.</p></div>
+      </div>
+      <p class="mt-4 text-[11px] leading-relaxed text-umber"><strong class="text-espresso">Demonstrates:</strong> front-end development, interface simulation, task state and progression, user-centered design, technical training, and safe browser-based practice.</p>
+    </section>
+
+    <section aria-labelledby="support-method-title" class="space-y-4">
+      <div class="border-b-2 border-ochre pb-2">
+        <h2 id="support-method-title" class="text-sm font-bold uppercase tracking-wider text-ochre">Technical Support Method</h2>
+        <p class="mt-1 text-xs text-umber">A repeatable approach to diagnose issues, communicate findings, and confirm resolution.</p>
+      </div>
+      <ol class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <li class="rounded-md border border-umber/20 bg-white p-4"><span class="text-xs font-bold text-ochre">01 · Gather evidence</span><p class="mt-2 text-xs leading-relaxed text-umber">Collect the error, screenshots, affected role, expected result, and steps already taken.</p></li>
+        <li class="rounded-md border border-umber/20 bg-white p-4"><span class="text-xs font-bold text-ochre">02 · Reproduce</span><p class="mt-2 text-xs leading-relaxed text-umber">Test the reported behavior in the appropriate environment when possible.</p></li>
+        <li class="rounded-md border border-umber/20 bg-white p-4"><span class="text-xs font-bold text-ochre">03 · Isolate the source</span><p class="mt-2 text-xs leading-relaxed text-umber">Review permissions, data, formulas, workflow logic, settings, and synchronization dependencies.</p></li>
+        <li class="rounded-md border border-umber/20 bg-white p-4"><span class="text-xs font-bold text-ochre">04 · Correct</span><p class="mt-2 text-xs leading-relaxed text-umber">Adjust configuration, logic, access, or user guidance; document escalations when needed.</p></li>
+        <li class="rounded-md border border-umber/20 bg-white p-4"><span class="text-xs font-bold text-ochre">05 · Test</span><p class="mt-2 text-xs leading-relaxed text-umber">Confirm the correction under representative conditions and user roles.</p></li>
+        <li class="rounded-md border border-umber/20 bg-white p-4"><span class="text-xs font-bold text-ochre">06 · Document and communicate</span><p class="mt-2 text-xs leading-relaxed text-umber">Share annotated screenshots, explain the change, and identify any remaining actions.</p></li>
+        <li class="rounded-md border border-umber/20 bg-white p-4"><span class="text-xs font-bold text-ochre">07 · Monitor</span><p class="mt-2 text-xs leading-relaxed text-umber">Review the workflow after implementation and refine the solution if issues recur.</p></li>
+      </ol>
     </section>
 
     <section id="approach" class="scroll-mt-24">
@@ -230,6 +301,10 @@
         </div>
       </div>
     </section>
+    <section id="contact" aria-labelledby="contact-title" class="rounded-md border border-umber/20 bg-white p-5">
+      <h2 id="contact-title" class="text-sm font-bold uppercase tracking-wider">Contact</h2>
+      <p class="mt-2 text-sm leading-relaxed text-umber">For portfolio or accessibility questions, contact me through my <a class="font-semibold text-steel underline" href="https://github.com/trainingprospecialist">GitHub profile</a>.</p>
+    </section>
       </div>
       <aside aria-labelledby="skills-title" class="order-2 h-fit rounded-lg border border-ochre bg-steel p-5 text-white lg:sticky lg:top-24 lg:col-start-1 lg:row-start-1 lg:order-1">
         <p class="inline-block rounded bg-ochre px-2 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-white">Tools & capabilities</p>
@@ -237,7 +312,7 @@
         <div class="mt-4 space-y-4 text-xs leading-relaxed">
           <section>
             <h3 class="border-l-2 border-ochre pl-2 font-bold text-white">Microsoft 365 systems</h3>
-            <p class="mt-1 text-white/90">SharePoint Online, Lists, form prototypes, conditional logic, JSON formatting, custom views</p>
+            <p class="mt-1 text-white/90">SharePoint Online, Lists, permission groups, inheritance, form prototypes, conditional logic, JSON formatting, custom views</p>
           </section>
           <section class="border-t border-white/20 pt-3">
             <h3 class="border-l-2 border-ochre pl-2 font-bold text-white">Reporting & analysis</h3>
@@ -245,7 +320,7 @@
           </section>
           <section class="border-t border-white/20 pt-3">
             <h3 class="border-l-2 border-ochre pl-2 font-bold text-white">Applications & automation</h3>
-            <p class="mt-1 text-white/90">Power Apps, Microsoft Forms, Outlook VBA macros</p>
+            <p class="mt-1 text-white/90">Power Apps, Microsoft Forms, KnowBe4, Microsoft Community learning platform, Active Directory sync analysis, Outlook VBA macros</p>
           </section>
           <section class="border-t border-white/20 pt-3">
             <h3 class="border-l-2 border-ochre pl-2 font-bold text-white">Web & learning tools</h3>
@@ -264,9 +339,11 @@
     <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs text-umber">
       <span>© 2026 Brianna A. Brown</span>
       <div class="flex gap-4">
-        <a href="./LearningResume.pdf" target="_blank" rel="noopener" class="hover:text-espresso">Resume PDF</a>
+        <a href="./LearningResume.pdf" target="_blank" rel="noopener" class="hover:text-espresso">Résumé PDF</a>
         <a href="https://github.com/trainingprospecialist" target="_blank" rel="noopener" class="hover:text-espresso">GitHub</a>
       </div>
+      <p class="w-full border-t border-umber/15 pt-3 leading-relaxed">This portfolio is designed for keyboard navigation, readable zoom, descriptive link text, logical headings, alternative text, and sufficient color contrast. <a class="font-semibold text-steel underline" href="./accessibility.html">Accessibility details</a>.</p>
+      <p class="w-full leading-relaxed">Screenshots and demonstrations are sanitized or recreated for portfolio use. Interactive demonstrations use fictional sample data and do not connect to production systems. <a class="font-semibold text-steel underline" href="./privacy.html">Portfolio data and privacy</a>.</p>
     </div>
   </footer>
 </body>
